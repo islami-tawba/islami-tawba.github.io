@@ -402,13 +402,14 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
 (function(){
 var LIB=[{"id":"hadith6","name":"📚 كُتُبُ الْحَدِيثِ السِّتَّةِ","items":[{"n":"صَحِيحُ الْبُخَارِيّ","f":"lib/1-bukhari.pdf","size":27276547},{"n":"صَحِيحُ مُسْلِم","f":"lib/2-muslim.pdf","size":21916166},{"n":"سُنَنُ أَبِي دَاوُد","f":"lib/3-abu-dawud.pdf","size":15000883}]}];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ad(n){return String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]})}
 function fmt(b){return b?(' · '+Math.round(b/1048576)+' م.ب'):''}
 function render(){
   var box=document.getElementById('libBox'); if(!box) return;
   box.innerHTML=LIB.map(function(l){
     return '<div class="lib-list"><h3 style="margin:14px 0 6px;font-size:1.05em">'+esc(l.name)+'</h3>'+
-    l.items.map(function(it){
-      return '<div class="pt-row" style="align-items:center"><span style="flex:1">'+esc(it.n)+fmt(it.size)+'</span>'+
+    l.items.map(function(it,k){
+      return '<div class="pt-row" style="align-items:center"><span style="flex:1"><b style="color:var(--g3);margin-inline-end:.5em">'+ad(k+1)+'</b>'+esc(it.n)+fmt(it.size)+'</span>'+
       '<a class="btn" href="pdfjs/web/viewer.html?file='+encodeURIComponent('../../'+it.f)+'">قِرَاءَة</a>'+
       '<a class="btn" href="https://islami-tawba.github.io/'+esc(it.f)+'" download>تَحْمِيل</a></div>';
     }).join('')+'</div>';
