@@ -120,6 +120,20 @@ body.light #aqList .ad.done{color:#7a5c00}
 .qs.on{background:#2a2108}
 .qs.on .ap{border-color:var(--g);background:var(--g);color:#0a0907}
 body.light .aq-bar{background:#fdf8e7}
+.aq-bar{flex-direction:column;align-items:stretch;gap:8px}
+.aq-top{display:flex;align-items:center;gap:10px}
+.aq-seek{display:flex;align-items:center;gap:8px}
+.aq-seek input{flex:1;min-width:0;accent-color:var(--g);height:28px}
+.aq-t{color:var(--g3);font-size:12px;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.aq-ctl{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.aq-b{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:var(--g);cursor:pointer;padding:0 4px;flex:none;font:inherit;font-size:14px}
+.aq-b svg{width:22px;height:22px;fill:currentColor}
+.aq-b i{position:absolute;font-style:normal;font-size:8px;font-weight:700;top:50%;left:50%;transform:translate(-50%,-30%)}
+.aq-sp{font-weight:700;border:1px solid var(--g3);border-radius:18px;min-width:48px;height:34px}
+.aq-b:active{background:#2a2108}
+.aq-b.done{color:#6fcf6f}
+.aq-b[disabled]{opacity:.35}
+
 body.light .qs.on{background:#f0e6c8}
 body.light .qs.on .ap{color:#fdf8e7}
 .menu-pop{position:absolute;top:62px;right:12px;z-index:10000;min-width:210px;background:#14110a;border:1px solid var(--g);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none}
@@ -240,6 +254,7 @@ body.light .mode-btn{background:#fdf8e7dd;border-color:#c0a968;color:var(--g)}
 /* شريط تنبيه التحديث */
 #upT{position:fixed;left:12px;right:12px;margin:0 auto;top:calc(70px + env(safe-area-inset-top,0px));transform:translateY(-200%);z-index:10050;display:flex;align-items:center;gap:10px;width:auto;background:#15110a;border:1px solid var(--g,#d4af37);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.55);color:var(--g2,#f1e3b5);padding:12px 16px;font-size:14px;line-height:1.7;text-align:right;cursor:pointer;opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
 #upT.on{transform:translateY(0);opacity:1;pointer-events:auto}
+#upT,#annT{touch-action:none}
 #upT .upI{flex:0 0 auto;width:26px;height:26px;border:1px solid var(--g,#d4af37);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--g,#d4af37)}
 #upT b{color:var(--g,#d4af37);font-weight:700}
 #annT{position:fixed;left:12px;right:12px;margin:0 auto;top:calc(70px + env(safe-area-inset-top,0px));transform:translateY(-200%);z-index:10049;display:flex;align-items:center;gap:10px;width:auto;background:#15110a;border:1px solid var(--g,#d4af37);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.55);color:var(--g2,#f1e3b5);padding:12px 16px;font-size:14px;line-height:1.7;text-align:right;cursor:pointer;opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
@@ -388,9 +403,12 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   </button>
   <div id="aiPanel" hidden style="margin-top:12px">
   <p style="font-size:14px;margin:0 0 10px">نسخة التطبيق: <b id="aiAppVer">—</b> · نسخة المحتوى: <b id="aiContentVer">—</b></p>
-  <h2 style="margin:12px 0 8px;font-size:16px">ما الجديد في الإصدار 1.6.1</h2>
+  <h2 style="margin:12px 0 8px;font-size:16px">ما الجديد في الإصدار 1.6.2</h2>
   <ul style="font-size:14px;margin:0 0 4px;padding-inline-start:20px;line-height:1.9">
-  <li>المكتبة الإسلامية: كتب الحديث الستة وأولها صحيح البخاري، وتعمل بلا إنترنت بعد أول تحميل.</li>
+    <li>تحديث المحتوى أسرع وأوثق: يستكمل من حيث توقف، ويعيد المحاولة تلقائيًا، ويعمل في الخلفية: اضغط «تحديث» ثم اخرج من التطبيق وارجع لتجده جاهزًا، ولا يدّعي انقطاع الإنترنت إلا إذا انقطع فعلًا، مع عرض تقدّم التحميل.</li>
+  <li>المكتبة مرقّمة (١ صحيح البخاري، ٢ صحيح مسلم، ٣ سنن أبي داود): البخاري يعمل بلا إنترنت، ومسلم وأبو داود يُقرآن من الإنترنت.</li>
+  <li>ساعة الرأس بنظام ١٢ ساعة (ص/م) حسب توقيت جهازك.</li>
+  <li>شريط التنبيه العلوي يبقى 15 ثانية ويمكن إغلاقه بسحبه يمينًا أو يسارًا أو لأعلى.</li>
   <li>شريط إعلانات يظهر أعلى الصفحة عند وجود جديد، ويختفي بعد إغلاقه.</li>
   <li>شعار التطبيق في الإشعارات بدل الجرس: الأيقونة الصغيرة صارت الشعار، والأيقونة الكبيرة دائرية بالشعار، مع طلب إذن الإشعارات عند أول فتح.</li>
   <li>تصميم المصحف نفسه الآن في الموقع والتطبيق: شريط مزخرف لاسم السورة، وإطار ذهبي بزوايا مزخرفة، والآيات متصلة بعلامات مزخرفة.</li>
@@ -527,15 +545,30 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
   <h2>الْمُصْحَفُ صَوْتًا</h2>
   <div class="anote">بِصَوْتِ الشَّيْخِ عَبْدِ الْبَاسِطِ عَبْدِ الصَّمَدِ — تِلَاوَةٌ مُرَتَّلَةٌ — زِرُّ التَّنْزِيلِ ⬇ يَحْفَظُ السُّورَةَ عَلَى جِهَازِكَ لِتَعْمَلَ بِلَا إِنْتَرْنِت</div>
   <div class="aq-bar" id="aqBar" hidden>
-    <button type="button" class="aq-pp" id="aqPP" aria-label="تَشْغِيلٌ / إِيقَافٌ"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-    <div class="aq-now" id="aqNow"></div>
-    <button type="button" class="btn ghost" id="aqStop">إِيقَافٌ</button>
+    <div class="aq-top">
+      <div class="aq-now" id="aqNow"></div>
+      <button type="button" class="btn ghost" id="aqStop" aria-label="إِغْلَاقُ الْمُشَغِّلِ">إِيقَافٌ</button>
+    </div>
+    <div class="aq-seek" dir="ltr">
+      <span class="aq-t" id="aqCur">0:00</span>
+      <input type="range" id="aqSeek" min="0" max="100" step="1" value="0" aria-label="شَرِيطُ التَّقَدُّمِ">
+      <span class="aq-t" id="aqDur">0:00</span>
+    </div>
+    <div class="aq-ctl" dir="ltr">
+      <button type="button" class="aq-b aq-sp" id="aqSpeed" aria-label="سُرْعَةُ التَّشْغِيلِ">1×</button>
+      <button type="button" class="aq-b" id="aqPrev" aria-label="السُّورَةُ السَّابِقَةُ"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" class="aq-b" id="aqBack" aria-label="رُجُوعٌ ١٠ ثَوَانٍ"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6.5 12 11V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z"/></svg><i>10</i></button>
+      <button type="button" class="aq-pp" id="aqPP" aria-label="تَشْغِيلٌ / إِيقَافٌ"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <button type="button" class="aq-b" id="aqFwd" aria-label="تَقَدُّمٌ ١٠ ثَوَانٍ"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4.5L12 11V8a5 5 0 1 0 5 5h2a7 7 0 1 1-7-8z"/></svg><i>10</i></button>
+      <button type="button" class="aq-b" id="aqNext" aria-label="السُّورَةُ التَّالِيَةُ"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg></button>
+      <button type="button" class="aq-b" id="aqDl" aria-label="تَنْزِيلُ السُّورَةِ"></button>
+    </div>
   </div>
   <ul class="qlist" id="aqList"></ul>
   </div>
   <div class="dl-app" id="dlApp" style="text-align:center;margin:18px 0 6px">
   <a class="btn" href="#" download data-goatcounter-click="android-download" data-goatcounter-title="تحميل للأندرويد" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--g2)">تحميل للأندرويد</a>
-  <p class="pt-note">الإصدار 1.6.1: يعمل بدون إنترنت، وفيه المكتبة الإسلامية (كتب الحديث الستة وأولها صحيح البخاري)، وشريط إعلانات بآخر المستجدات، وإشعارات بشعار التطبيق بدل الجرس مع طلب الإذن عند أول فتح، وشريط تنبيه أعلى الشاشة يظهر عند توفّر تحديث للمحتوى أو للتطبيق ويبقى 30 ثانية ثم يختفي والضغط عليه يبدأ التحديث فورًا مع فحص دوري كل 5 دقائق أثناء الاستخدام وعند العودة إلى التطبيق، وصفحة المصحف داخل إطار مزخرف، وقسم «معلومات التطبيق»، والأذان بثلاثة أصوات مع تخصيص الوضع والمؤذن لكل صلاة، وتنبيهات الصلاة والأذكار وزر تحديث المحتوى وتكبير الشاشة بإصبعين. التحديث يُثبَّت فوق النسخة القديمة.</p>
+  <p class="pt-note">الإصدار 1.6.2: يعمل بدون إنترنت، وفيه المكتبة الإسلامية (كتب الحديث الستة وأولها صحيح البخاري)، وشريط إعلانات بآخر المستجدات، وإشعارات بشعار التطبيق بدل الجرس مع طلب الإذن عند أول فتح، وشريط تنبيه أعلى الشاشة يظهر عند توفّر تحديث للمحتوى أو للتطبيق ويبقى 15 ثانية ثم يختفي والضغط عليه يبدأ التحديث فورًا مع فحص دوري كل 5 دقائق أثناء الاستخدام وعند العودة إلى التطبيق، وصفحة المصحف داخل إطار مزخرف، وقسم «معلومات التطبيق»، والأذان بثلاثة أصوات مع تخصيص الوضع والمؤذن لكل صلاة، وتنبيهات الصلاة والأذكار وزر تحديث المحتوى وتكبير الشاشة بإصبعين. التحديث يُثبَّت فوق النسخة القديمة.</p>
   </div>
   <p class="foot">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ.</p>
   <p class="foot" style="font-size:12px;opacity:.8">فِكْرَةُ وَمِلْكِيَّةُ <bdi dir="ltr" style="unicode-bidi:isolate">MUKHTAR MUSTAFA</bdi></p>
@@ -792,7 +825,7 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
     var aqBar=$('aqBar'),aqNow=$('aqNow'),aqPP=$('aqPP'),aqStop=$('aqStop');
     var audio=null,aCur=0,rows={},dlb={},objUrl=null,dlState={},dlAbort={};
     var SVG_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-    var SVG_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14H6z"/></svg>';
+    var SVG_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
     var SVG_DL='<svg viewBox="0 0 24 24"><path d="M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM5 19h14v2H5z"/></svg>';
     var SVG_DEL='<svg viewBox="0 0 24 24"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg>';
     var idb=null;
@@ -805,7 +838,7 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
     function idbPut(n,b){return new Promise(function(res,rej){var t=idb.transaction('mp3','readwrite');t.objectStore('mp3').put(b,+n);t.oncomplete=res;t.onerror=function(){rej(t.error)}})}
     function idbDel(n){return new Promise(function(res){var t=idb.transaction('mp3','readwrite');t.objectStore('mp3').delete(+n);t.oncomplete=res;t.onerror=res})}
     function setDl(n,st){
-      dlState[n]=st;var b=dlb[n];if(!b)return;
+      dlState[n]=st;if(n===aCur&&typeof aqDlPaint==='function')aqDlPaint();var b=dlb[n];if(!b)return;
       if(st==='done'){b.className='ad done';b.innerHTML=SVG_DEL;b.title='مَحْفُوظَةٌ — اضْغَطْ لِلْإِزَالَةِ'}
       else{b.className='ad';b.innerHTML=(st==='dl'?'…':SVG_DL);b.title='تَنْزِيلٌ لِلِاسْتِمْعَانِ بِلَا إِنْتَرْنِت'}
     }
@@ -854,18 +887,53 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
         audio.onended=function(){if(aCur<114)playSurah(aCur+1);else{aqBar.hidden=true;setPP(false);mark()}};
         audio.onplay=function(){setPP(true)};
         audio.onpause=function(){setPP(false)};
+        bindAudio(audio);
         audio.onerror=function(){aqNow.textContent='تَعَذَّرَ التَّشْغِيلُ — تَأَكَّدْ مِنَ الْإِنْتَرْنِت'};
       }
       if(objUrl){URL.revokeObjectURL(objUrl);objUrl=null}
       aqBar.hidden=false;
       aqNow.textContent=QINDEX[n-1].name;
-      mark();
+      mark();aqDlPaint();aqUpd();if('mediaSession' in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:QINDEX[n-1].name,artist:'عبد الباسط عبد الصمد',album:'المصحف المرتل'})}catch(e){}}
       idbGet(n).then(function(bl){
         if(aCur!==n)return;
         if(bl){objUrl=URL.createObjectURL(bl);audio.src=objUrl}else{audio.src=AHOST+pad(n)+'.mp3'}
+        audio.defaultPlaybackRate=SPEEDS[spI];audio.playbackRate=SPEEDS[spI];
         audio.play().catch(function(){aqNow.textContent='تَعَذَّرَ التَّشْغِيلُ — تَأَكَّدْ مِنَ الْإِنْتَرْنِت'});
       });
     }
+
+    /* مشغّل كامل: تقدّم، سابق/تالي، ±١٠ث، سرعة، تنزيل */
+    var aqSeek=$('aqSeek'),aqCur=$('aqCur'),aqDur=$('aqDur'),aqSpeed=$('aqSpeed'),aqPrev=$('aqPrev'),aqNext=$('aqNext'),aqBack=$('aqBack'),aqFwd=$('aqFwd'),aqDl=$('aqDl');
+    var SPEEDS=[0.75,1,1.25,1.5,2],spI=1,seeking=false;
+    function fmt(s){if(!isFinite(s)||s<0)s=0;s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return(h?h+':'+(m<10?'0':''):'')+m+':'+(c<10?'0':'')+c}
+    function aqUpd(){
+      var d=audio&&isFinite(audio.duration)?audio.duration:0;
+      aqDur.textContent=fmt(d);aqCur.textContent=fmt(audio?audio.currentTime:0);
+      if(!seeking){aqSeek.max=Math.max(1,Math.floor(d)||1);aqSeek.value=Math.floor(audio?audio.currentTime:0)}
+      aqPrev.disabled=aCur<=1;aqNext.disabled=aCur>=114;
+      if('mediaSession' in navigator&&d&&navigator.mediaSession.setPositionState){try{navigator.mediaSession.setPositionState({duration:d,playbackRate:audio.playbackRate||1,position:Math.min(audio.currentTime,d)})}catch(e){}}
+    }
+    function aqDlPaint(){var st=dlState[aCur];aqDl.className='aq-b'+(st==='done'?' done':'');aqDl.innerHTML=st==='done'?SVG_DEL:(st==='dl'?'…':SVG_DL);aqDl.title=st==='done'?'مَحْفُوظَةٌ — اضْغَطْ لِلْإِزَالَةِ':'تَنْزِيلٌ لِلِاسْتِمْعَانِ بِلَا إِنْتَرْنِت'}
+    function bindAudio(a){
+      a.ontimeupdate=aqUpd;a.onloadedmetadata=function(){aqUpd();a.playbackRate=SPEEDS[spI]};a.ondurationchange=aqUpd;
+      a.onseeked=aqUpd;
+    }
+    aqSeek.oninput=function(){seeking=true;aqCur.textContent=fmt(+aqSeek.value)};
+    aqSeek.onchange=function(){if(audio&&audio.src)audio.currentTime=+aqSeek.value;seeking=false;aqUpd()};
+    aqBack.onclick=function(){if(audio&&audio.src)audio.currentTime=Math.max(0,audio.currentTime-10)};
+    aqFwd.onclick=function(){if(audio&&audio.src){var d=isFinite(audio.duration)?audio.duration:1e9;audio.currentTime=Math.min(d-0.1,audio.currentTime+10)}};
+    aqPrev.onclick=function(){if(audio&&audio.currentTime>5)audio.currentTime=0;else if(aCur>1)playSurah(aCur-1)};
+    aqNext.onclick=function(){if(aCur<114)playSurah(aCur+1)};
+    aqSpeed.onclick=function(){spI=(spI+1)%SPEEDS.length;var r=SPEEDS[spI];aqSpeed.textContent=(r===1?'1':String(r))+'×';if(audio){audio.defaultPlaybackRate=r;audio.playbackRate=r}};
+    aqDl.onclick=function(){if(aCur)dlSurah(aCur)};
+    if('mediaSession' in navigator){try{
+      navigator.mediaSession.setActionHandler('play',function(){if(audio)audio.play()});
+      navigator.mediaSession.setActionHandler('pause',function(){if(audio)audio.pause()});
+      navigator.mediaSession.setActionHandler('previoustrack',function(){aqPrev.onclick()});
+      navigator.mediaSession.setActionHandler('nexttrack',function(){aqNext.onclick()});
+      navigator.mediaSession.setActionHandler('seekbackward',function(){aqBack.onclick()});
+      navigator.mediaSession.setActionHandler('seekforward',function(){aqFwd.onclick()});
+    }catch(e){}}
     aqPP.onclick=function(){if(audio&&audio.src){if(audio.paused)audio.play();else audio.pause()}};
     aqStop.onclick=function(){if(audio){audio.pause();audio.removeAttribute('src');audio.load()}if(objUrl){URL.revokeObjectURL(objUrl);objUrl=null}aqBar.hidden=true;aCur=0;setPP(false);mark()};
   }
@@ -1844,7 +1912,28 @@ if(false){(function(){
  var ub=document.getElementById('upBtn'),um=document.getElementById('upMsg'),uv=document.getElementById('upVer');
  function ver(){try{uv.textContent='نسخة المحتوى: '+A.contentVersion()+' · نسخة التطبيق: '+A.appVersion()}catch(x){}}
  ver();
- ub.onclick=function(){ub.disabled=true;um.style.color='';um.textContent='جاري التحديث...';try{A.update()}catch(x){ub.disabled=false;um.textContent='تعذر بدء التحديث.'}};
+ var polling=0;
+ function showRes(st,msg){ub.disabled=false;um.textContent=msg;um.style.color=st==='ok'||st==='same'?'#8fd18f':'#e08a6d';ver()}
+ function fin(st,msg){showRes(st,msg);try{A.ackUpdate()}catch(x){}if(st==='ok')setTimeout(function(){location.reload()},1800)}
+ function poll(){
+  var s;try{s=JSON.parse(A.updateState())}catch(x){return}
+  if(s.running){
+   ub.disabled=true;um.style.color='';
+   var t=s.total?(' ('+(s.done<s.total?s.done+1:s.total)+'/'+s.total+')'):'';
+   var pc=s.size>0?(' '+Math.floor(100*s.got/s.size)+'٪'):'';
+   um.textContent='جاري التحديث...'+t+pc+(s.size>1048576?' '+(s.got/1048576).toFixed(1)+' / '+(s.size/1048576).toFixed(1)+' ميجا':'');
+   if(!polling){polling=setInterval(poll,500)}
+   return}
+  if(polling){clearInterval(polling);polling=0}
+  if(s.status&&s.status!=='running'&&!s.ack){fin(s.status,s.msg);return}
+  if(s.pending&&s.status==='fail'&&s.ack){um.style.color='#e08a6d';um.textContent=s.msg}
+ }
+ ub.onclick=function(){ub.disabled=true;um.style.color='';um.textContent='جاري التحديث...';try{A.update();if(typeof A.updateState==='function'){setTimeout(poll,250)}}catch(x){ub.disabled=false;um.textContent='تعذر بدء التحديث.'}};
+ if(typeof A.updateState==='function'){
+  poll();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){poll();setTimeout(poll,1200)}});
+  window.addEventListener('pageshow',poll);window.addEventListener('focus',poll);
+ }
  /* تحديث التطبيق */
  var apB=document.getElementById('apBtn'),apM=document.getElementById('apMsg'),apD=document.getElementById('apDl');
  var APKJ='https://islami-tawba.github.io/app-version.json';
@@ -1867,7 +1956,7 @@ if(false){(function(){
  }
  apB.onclick=function(){apCheck(false)};
  setTimeout(function(){apCheck(true)},2500);
- window.__appUpdate=function(st,msg){ub.disabled=false;um.textContent=msg;um.style.color=st==='ok'||st==='same'?'#8fd18f':'#e08a6d';ver();if(st==='ok')setTimeout(function(){location.reload()},1800)};
+ window.__appUpdate=function(st,msg){showRes(st,msg);if(st==='ok')setTimeout(function(){location.reload()},1800)};
 })();
 </script>
 <script>try{localStorage.removeItem('islami-tawba.zoom')}catch(x){}</script><script>
@@ -1885,7 +1974,7 @@ if(false){(function(){
 })();
 </script><div id="upT" role="button" tabindex="0" aria-live="polite" aria-hidden="true"><span class="upI" aria-hidden="true">↑</span><span id="upTM"></span></div><div id="annT" role="button" tabindex="0" aria-live="polite" aria-hidden="true"><span class="upI" aria-hidden="true">📚</span><span id="annTM"></span></div>
 <script>
-/* تنبيه التحديثات: شريط يظهر 30 ثانية، والضغط عليه يبدأ التحديث */
+/* تنبيه التحديثات: شريط يظهر 15 ثانية، والضغط عليه يبدأ التحديث */
 (function(){
  var A=window.AndroidApp||null;
  var T=document.getElementById('upT'), TM=document.getElementById('upTM');
@@ -1896,12 +1985,12 @@ if(false){(function(){
  function num(f){try{var v=f();return parseInt(v,10)||0}catch(e){return 0}}
  function appCode(){return A&&A.appCode?num(function(){return A.appCode()}):0}
  function contVer(){return A&&A.contentVersion?num(function(){return A.contentVersion()}):0}
- function hide(){T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)}
+ function hide(){T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
  function show(key,html,act){
   if(key===shownFor)return;
   shownFor=key;pending=act;TM.innerHTML=html;
   T.classList.add('on');T.setAttribute('aria-hidden','false');
-  clearTimeout(hideTimer);hideTimer=setTimeout(hide,30000);
+  clearTimeout(hideTimer);hideTimer=setTimeout(hide,15000);
  }
  function getj(u){return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
  function openApk(url){try{if(A&&A.installApk){A.installApk(url);return}}catch(e){}try{if(A&&A.openUrl){A.openUrl(url);return}}catch(e){}try{window.open(url,'_blank')}catch(e){location.href=url}}
@@ -1929,20 +2018,20 @@ if(false){(function(){
  setInterval(check,300000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
 })();
-/* شريط الإعلانات الداخلي: يعمل بدون إذن إشعارات، يظهر 30 ثانية مرة واحدة لكل إعلان */
+/* شريط الإعلانات الداخلي: يعمل بدون إذن إشعارات، يظهر 15 ثانية مرة واحدة لكل إعلان */
 (function(){
  var T=document.getElementById('annT'),TM=document.getElementById('annTM');
  if(!T||!TM)return;
  var hideTimer=null,pending=null,currentId=null,KEY='islami-tawba.annSeen',AJ='https://islami-tawba.github.io/announcements.json';
  function seen(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
  function mark(id){try{var a=seen();if(a.indexOf(id)<0){a.push(id);localStorage.setItem(KEY,JSON.stringify(a.slice(-20)))}}catch(e){}}
- function hide(){if(currentId){mark(currentId);currentId=null}T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)}
+ function hide(){if(currentId){mark(currentId);currentId=null}T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
  function show(a){
   currentId=a.id;
   TM.innerHTML='<b>'+a.title+'</b><br>'+a.body;
   pending=function(){var q=document.querySelector('[data-sec="secLib"]');if(q){q.click()}else if(a.url){location.hash=a.url}};
   T.classList.add('on');T.setAttribute('aria-hidden','false');
-  clearTimeout(hideTimer);hideTimer=setTimeout(hide,30000);
+  clearTimeout(hideTimer);hideTimer=setTimeout(hide,15000);
  }
  function check(){
   fetch(AJ+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
@@ -1955,5 +2044,24 @@ if(false){(function(){
  setTimeout(check,6000);setInterval(check,300000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
 })();
-</script></body>
+</script><script>
+(function(){
+ ['upT','annT'].forEach(function(id){
+  var T=document.getElementById(id);if(!T)return;
+  var sx=0,sy=0,dx=0,dy=0,on=false,swiped=0;
+  T.addEventListener('touchstart',function(e){if(!T.classList.contains('on')||!e.touches[0])return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=dy=0;on=true;T.style.transition='none'},{passive:true});
+  T.addEventListener('touchmove',function(e){if(!on||!e.touches[0])return;dx=e.touches[0].clientX-sx;dy=e.touches[0].clientY-sy;var up=Math.min(0,dy);T.style.transform='translate('+dx+'px,'+up+'px)';T.style.opacity=String(Math.max(.25,1-Math.max(Math.abs(dx)/260,-up/120)))},{passive:true});
+  function end(){if(!on)return;on=false;T.style.transition='';
+   if(Math.abs(dx)>70||dy<-40){swiped=Date.now();var w=window.innerWidth;
+    T.style.transition='transform .2s ease, opacity .2s ease';
+    if(Math.abs(dx)>=-dy)T.style.transform='translate('+(dx>0?w:-w)+'px,0)';else T.style.transform='translateY(-200%)';
+    T.style.opacity='0';
+    setTimeout(function(){try{if(T.__hide)T.__hide()}catch(e){}T.style.transition='none';T.style.transform='';T.style.opacity='';setTimeout(function(){T.style.transition=''},60)},220);
+   }else{T.style.transform='';T.style.opacity=''}}
+  T.addEventListener('touchend',end);T.addEventListener('touchcancel',end);
+  T.addEventListener('click',function(e){if(Date.now()-swiped<600){e.stopImmediatePropagation();e.preventDefault()}},true);
+ });
+})();
+</script>
+</body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     </html>
