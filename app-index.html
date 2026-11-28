@@ -415,20 +415,56 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   <style>#secLib a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}</style>
   <h2>الْمَكْتَبَةُ الْإِسْلَامِيَّةُ</h2>
   <div id="libBox"><p class="pt-note">جَارِي تَحْمِيلُ قَوَائِمِ الْمَكْتَبَةِ…</p></div>
-  <p class="pt-note">بَعْدَ أَوَّلِ تَحْمِيلٍ لِلْكِتَابِ تَعْمَلُ قِرَاءَتُهُ دُونَ إِنْتَرْنِت.</p>
+  <p class="pt-note">صَحِيحُ الْبُخَارِيِّ يُقْرَأُ دُونَ إِنْتَرْنِت. بَقِيَّةُ الْكُتُبِ تُقْرَأُ مِنَ الْإِنْتَرْنِت وَتَحْتَاجُ اتِّصَالًا.</p>
   </div>
 <script>
 (function(){
-var LIB=[{"id":"hadith6","name":"📚 كُتُبُ الْحَدِيثِ السِّتَّةِ","items":[{"n":"صَحِيحُ الْبُخَارِيّ","f":"lib/1-bukhari.pdf","size":27276547}]}];
+var LIB=[{"id":"hadith6","name":"📚 كُتُبُ الْحَدِيثِ السِّتَّةِ","items":[{"n":"صَحِيحُ الْبُخَارِيّ","f":"lib/1-bukhari.pdf","size":27276547},{"n":"صَحِيحُ مُسْلِم","f":"lib/2-muslim.pdf","size":21916166,"r":1},{"n":"سُنَنُ أَبِي دَاوُد","f":"lib/3-abu-dawud.pdf","size":15000883,"r":1}]}];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ad(n){return String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]})}
+var RB='https://islami-tawba.github.io/';
+function openRemote(f){
+  var ov=document.createElement('div');ov.id='libOv';
+  ov.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#0A0907;display:flex;flex-direction:column';
+  ov.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;color:#e8d9a8"><button type="button" class="btn" id="libX">إِغْلَاق</button><span id="libSt" style="flex:1;font-size:14px"></span></div><div id="libBody" style="flex:1;position:relative"></div>';
+  document.body.appendChild(ov);
+  var st=ov.querySelector('#libSt'),body=ov.querySelector('#libBody'),url=null,closed=false,ctl=null;
+  function close(){if(closed)return;closed=true;try{if(ctl)ctl.abort()}catch(e){}try{if(url)URL.revokeObjectURL(url)}catch(e){}if(ov.parentNode)ov.parentNode.removeChild(ov);window.removeEventListener('popstate',close)}
+  try{history.pushState({lib:1},'')}catch(e){}
+  window.addEventListener('popstate',close);
+  ov.querySelector('#libX').onclick=function(){if(history.state&&history.state.lib){history.back()}else{close()}};
+  st.textContent='جَارٍ تَحْمِيلُ الْكِتَابِ…';
+  ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  fetch(RB+f,ctl?{signal:ctl.signal}:{}).then(function(r){
+    if(!r.ok)throw new Error('http');
+    var tot=+r.headers.get('Content-Length')||0,got=0,parts=[];
+    if(!r.body||!r.body.getReader)return r.blob();
+    var rd=r.body.getReader();
+    function pump(){return rd.read().then(function(x){
+      if(x.done)return new Blob(parts,{type:'application/pdf'});
+      parts.push(x.value);got+=x.value.length;
+      if(!closed)st.textContent='جَارٍ تَحْمِيلُ الْكِتَابِ… '+(tot?ad(Math.floor(100*got/tot))+'٪ ':'')+ad((got/1048576).toFixed(1))+' م.ب';
+      return pump()})}
+    return pump();
+  }).then(function(b){
+    if(closed)return;
+    url=URL.createObjectURL(b);
+    st.textContent='';
+    var fr=document.createElement('iframe');
+    fr.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#fff';
+    fr.src='pdfjs/web/viewer.html?file='+encodeURIComponent(url);
+    body.appendChild(fr);
+  }).catch(function(e){if(closed)return;st.style.color='#e08a6d';st.textContent='تَعَذَّرَ تَحْمِيلُ الْكِتَابِ. تَأَكَّدْ مِنَ الْإِنْتَرْنِت ثُمَّ أَعِدِ الْمُحَاوَلَةَ.'});
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-rf]');if(b){e.preventDefault();openRemote(b.getAttribute('data-rf'))}});
 function fmt(b){return b?(' · '+Math.round(b/1048576)+' م.ب'):''}
 function render(){
   var box=document.getElementById('libBox'); if(!box) return;
   box.innerHTML=LIB.map(function(l){
     return '<div class="lib-list"><h3 style="margin:14px 0 6px;font-size:1.05em">'+esc(l.name)+'</h3>'+
-    l.items.map(function(it){
-      return '<div class="pt-row" style="align-items:center"><span style="flex:1">'+esc(it.n)+fmt(it.size)+'</span>'+
-      '<a class="btn" href="pdfjs/web/viewer.html?file='+encodeURIComponent('../../'+it.f)+'">قِرَاءَة</a>'+
+    l.items.map(function(it,k){
+      return '<div class="pt-row" style="align-items:center"><span style="flex:1"><b style="color:var(--g3);margin-inline-end:.5em">'+ad(k+1)+'</b>'+esc(it.n)+fmt(it.size)+'</span>'+
+      (it.r?'<button type="button" class="btn" data-rf="'+esc(it.f)+'">قِرَاءَة</button>':'<a class="btn" href="pdfjs/web/viewer.html?file='+encodeURIComponent('../../'+it.f)+'">قِرَاءَة</a>')+
       '<a class="btn" href="https://islami-tawba.github.io/'+esc(it.f)+'" download>تَحْمِيل</a></div>';
     }).join('')+'</div>';
   }).join('');
