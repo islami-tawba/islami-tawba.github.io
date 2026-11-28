@@ -562,7 +562,7 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
     var tEl=document.getElementById('ckTime'),hEl=document.getElementById('ckHijri'),gEl=document.getElementById('ckGreg'),bar=document.getElementById('clockbar');
     if(!tEl||!bar)return;
     var tf=null,hf=null,gf=null;
-    try{tf=new Intl.DateTimeFormat('ar-EG',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}catch(e){}
+    try{tf=new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})}catch(e){}
     try{hf=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
     try{gf=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}
     if(!tf){bar.style.display='none';return}
