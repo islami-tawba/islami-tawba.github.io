@@ -2029,7 +2029,7 @@ if(false){(function(){
  function show(a){
   currentId=a.id;
   TM.innerHTML='<b>'+a.title+'</b><br>'+a.body;
-  pending=function(){var q=document.querySelector('[data-sec="secLib"]');if(q){q.click()}else if(a.url){location.hash=a.url}};
+  pending=function(){var sid=String(a.url||'#secLib').replace('#',''),q=document.querySelector('[data-sec="'+sid+'"]');if(q){q.click()}else if(a.url){location.hash=a.url}};
   T.classList.add('on');T.setAttribute('aria-hidden','false');
   clearTimeout(hideTimer);hideTimer=setTimeout(hide,15000);
  }
