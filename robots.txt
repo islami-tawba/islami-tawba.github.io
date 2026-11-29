@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://islami-tawba.github.io/sitemap.xml
