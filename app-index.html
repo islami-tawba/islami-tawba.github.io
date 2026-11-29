@@ -1940,10 +1940,9 @@ if(false){(function(){
  /* تحديث التطبيق */
  var apB=document.getElementById('apBtn'),apM=document.getElementById('apMsg'),apD=document.getElementById('apDl');
  var APKJ='https://islami-tawba.github.io/app-version.json';
+ function verNewer(n,c){try{var a=String(n).split('.').map(Number),b=String(c).split('.').map(Number);if(!n||!c||a.some(isNaN)||b.some(isNaN))return false;for(var i=0;i<Math.max(a.length,b.length);i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y}return false}catch(e){return false}}
  function apNewer(o){
-  try{if(A.appCode)return o.versionCode>A.appCode()}catch(x){}
-  try{return parseFloat(o.versionName)>parseFloat(A.appVersion())}catch(x){}
-  return false}
+  try{return verNewer(o.versionName,A.appVersion())}catch(x){return false}}
  function apCheck(auto){
   if(!auto){apB.disabled=true;apM.style.color='';apM.textContent='جاري التحقق...'}
   fetch(APKJ+'?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
@@ -1986,6 +1985,7 @@ if(false){(function(){
  var AV='https://islami-tawba.github.io/app-version.json';
  var CT='https://islami-tawba.github.io/app-content.json';
  function num(f){try{var v=f();return parseInt(v,10)||0}catch(e){return 0}}
+ function verNewer(n,c){try{var a=String(n).split('.').map(Number),b=String(c).split('.').map(Number);if(!n||!c||a.some(isNaN)||b.some(isNaN))return false;for(var i=0;i<Math.max(a.length,b.length);i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y}return false}catch(e){return false}}
  function appCode(){return A&&A.appCode?num(function(){return A.appCode()}):0}
  function contVer(){return A&&A.contentVersion?num(function(){return A.contentVersion()}):0}
  function hide(){T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
@@ -1999,7 +1999,7 @@ if(false){(function(){
  function openApk(url){try{if(A&&A.installApk){A.installApk(url);return}}catch(e){}try{if(A&&A.openUrl){A.openUrl(url);return}}catch(e){}try{window.open(url,'_blank')}catch(e){location.href=url}}
  function check(){
   getj(AV).then(function(o){
-   if(o&&o.url&&o.versionCode>appCode()){
+   if(o&&o.url&&verNewer(o.versionName,A&&A.appVersion?A.appVersion():'')){
     show('apk:'+o.versionName,'<b>يتوفر تحديث جديد للتطبيق ('+o.versionName+')</b><br>اضغط هنا لتحميله وتثبيته الآن',function(){openApk(o.url)});
     return true;
    }
