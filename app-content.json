@@ -1,12 +1,12 @@
 {
- "version": 28,
+ "version": 29,
  "minApp": 14,
  "files": [
   {
    "path": "index.html",
    "url": "app-index.html",
-   "size": 257289,
-   "sha256": "5ca0ab57c0c4db1d8969af0b6901572554a655ae84d77adff65963a2e45f481e"
+   "size": 257815,
+   "sha256": "58ce756b0109e415429030457d3d27907abbfa4389cfb3acc1a2c7b982024b24"
   },
   {
    "path": "lib.json",
