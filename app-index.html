@@ -589,6 +589,7 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
   <p class="pt-note">الإصدار 1.6.4 متاح الآن (إصلاح عرض الإعلان: إعادة المحاولة تلقائيًا)، ويضم كل ما في 1.6.3 والذي فيه، ويضم كل ما في 1.6.2.</p>
   <p class="pt-note">الإصدار 1.6.2: يعمل بدون إنترنت، وفيه المكتبة الإسلامية (كتب الحديث الستة وأولها صحيح البخاري)، وشريط إعلانات بآخر المستجدات، وإشعارات بشعار التطبيق بدل الجرس مع طلب الإذن عند أول فتح، وشريط تنبيه أعلى الشاشة يظهر عند توفّر تحديث للمحتوى أو للتطبيق ويبقى 15 ثانية ثم يختفي والضغط عليه يبدأ التحديث فورًا مع فحص دوري كل 5 دقائق أثناء الاستخدام وعند العودة إلى التطبيق، وصفحة المصحف داخل إطار مزخرف، وقسم «معلومات التطبيق»، والأذان بثلاثة أصوات مع تخصيص الوضع والمؤذن لكل صلاة، وتنبيهات الصلاة والأذكار وزر تحديث المحتوى وتكبير الشاشة بإصبعين. التحديث يُثبَّت فوق النسخة القديمة.</p>
   </div>
+<div class="share-app" id="shareApp" style="text-align:center;margin:10px 0 6px;font-size:14px;line-height:2"><span>شارك التطبيق مع أهلك وأصحابك: </span><span id="shLink" dir="ltr" style="color:var(--g)">islami-tawba.github.io/download</span> <button type="button" id="shBtn" style="background:none;border:1px solid var(--g3,#b99a4b);color:var(--g,#d4af37);border-radius:999px;padding:2px 14px;font:inherit;font-size:13px;cursor:pointer">نسخ الرابط</button> <span id="shMsg" aria-live="polite" style="font-size:13px;opacity:.85"></span></div>
   <p class="foot">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ.</p>
   <p class="foot" style="font-size:12px;opacity:.8">فِكْرَةُ وَمِلْكِيَّةُ <bdi dir="ltr" style="unicode-bidi:isolate">MUKHTAR MUSTAFA</bdi></p>
 </main>
@@ -2145,6 +2146,19 @@ if(false){(function(){
  function upd(){if(w){w.textContent=msgs.join(' ');w.hidden=!msgs.length}}
  g('https://islami-tawba.github.io/app-version.json').then(function(o){la.textContent=o.versionName||'\u2014';if(av&&o.versionName&&newer(o.versionName,av)){msgs.push('الإصدار المثبّت عندك ('+av+') أقدم من الأحدث ('+o.versionName+'). حمّل التطبيق الجديد من الموقع.');upd()}}).catch(function(){la.textContent='\u2014 (يحتاج إنترنت)'});
  g('https://islami-tawba.github.io/app-content.json').then(function(o){lc.textContent=o.version||'\u2014';if(cv&&o.version>cv){msgs.push('محتوى التطبيق عندك ('+cv+') أقدم من الأحدث ('+o.version+'). اضغط شريط «يتوفر تحديث للمحتوى» أو أعد فتح التطبيق مع الإنترنت.');upd()}}).catch(function(){lc.textContent='\u2014 (يحتاج إنترنت)'});
+})();
+</script>
+<script>
+(function(){
+ var b=document.getElementById('shBtn'),m=document.getElementById('shMsg'),U='https://islami-tawba.github.io/download';
+ if(!b)return;
+ function say(t){if(m){m.textContent=t;setTimeout(function(){m.textContent=''},3000)}}
+ function fallback(){try{var t=document.createElement('textarea');t.value=U;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=document.execCommand('copy');document.body.removeChild(t);say(ok?'تم نسخ الرابط':'انسخ الرابط يدويًا: '+U)}catch(e){say('انسخ الرابط يدويًا: '+U)}}
+ b.addEventListener('click',function(){
+  try{if(navigator.share&&!window.AndroidApp){navigator.share({title:'تحميل تطبيق إسلامي توبة',url:U}).catch(function(){});return}}catch(e){}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(U).then(function(){say('تم نسخ الرابط')},fallback);return}}catch(e){}
+  fallback();
+ });
 })();
 </script>
 </body>
