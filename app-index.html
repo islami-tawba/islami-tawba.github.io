@@ -427,7 +427,7 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   <li>شعار التطبيق في الإشعارات بدل الجرس: الأيقونة الصغيرة صارت الشعار، والأيقونة الكبيرة دائرية بالشعار، مع طلب إذن الإشعارات عند أول فتح.</li>
   <li>تصميم المصحف نفسه الآن في الموقع والتطبيق: شريط مزخرف لاسم السورة، وإطار ذهبي بزوايا مزخرفة، والآيات متصلة بعلامات مزخرفة.</li>
   <li>صفحة تحميل للمشاركة على الرابط islami-tawba.github.io/download، وزر «نسخ الرابط» لمشاركتها مع الأهل والأصدقاء، في الموقع والتطبيق.</li>
-  <li>في التطبيق: تنبيه صغير يطلب السماح بالإشعارات لمن لم يسمح بها (مرة كل 3 أيام كحد أقصى)، والتنبيهات تظهر واحدًا بعد الآخر دون أن تتراكم.</li>
+  <li>في التطبيق: تنبيه صغير يطلب السماح بالإشعارات لمن لم يسمح بها، ويتكرر كل 10 دقائق ما دامت الإشعارات متوقفة، والتنبيهات تظهر واحدًا بعد الآخر دون أن تتراكم.</li>
   <li>كل شرائط التنبيه في التطبيق (الإشعارات، تحديث المحتوى أو التطبيق، الإعلانات) في طابور واحد: شريط واحد فقط في كل مرة، والباقي ينتظر دوره.</li>
   </ul>
   <h2 style="margin:12px 0 8px;font-size:16px">كيف تعمل التنبيهات والأذان</h2>
@@ -2106,34 +2106,37 @@ if(false){(function(){
 })();
 </script>
 <script>
-/* تنبيه صغير يطلب السماح بالإشعارات: داخل التطبيق فقط، فقط لمن لم يسمح، 12 ثانية، يُغلق بالنقر أو السحب، لا يتكرر قبل 3 أيام وبحد أقصى 3 مرات */
+/* تنبيه صغير يطلب السماح بالإشعارات: داخل التطبيق فقط، فقط لمن لم يسمح، 12 ثانية، يُغلق بالنقر أو السحب، ويتكرر كل 10 دقائق ما دامت الإشعارات متوقفة (بدون حد أقصى) */
 (function(){
  var A=window.AndroidApp,T=document.getElementById('ntfAsk');
  if(!A||!A.notifOk||!A.askNotif||!T)return;
- var KEY='islami-tawba.nfPrompt2',hideTimer=null,shown=false;
+ var KEY='islami-tawba.nfPrompt3',EVERY=600000,hideTimer=null,queued=false;
  window.__ntfPending=false;
  function st(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
  function hide(){T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
  function ok(){try{return !!A.notifOk()}catch(e){return true}}
- function eligible(){if(ok())return false;var o=st();return !((o.n||0)>=3||(o.t&&Date.now()-o.t<3*86400000))}
- window.__ntfPending=eligible();
+ function eligible(){if(ok())return false;var o=st();return !(o.t&&Date.now()-o.t<EVERY)}
  function maybe(){
-  if(shown)return;
-  if(!eligible()){window.__ntfPending=false;return}
-  if(document.hidden){setTimeout(maybe,1000);return}
-  if(window.__bq&&window.__bq.defer('ntfAsk',maybe,0))return;
-  var o=st(),now=Date.now();
-  shown=true;window.__ntfPending=false;save({n:(o.n||0)+1,t:now});
+  if(!eligible()){window.__ntfPending=false;queued=false;return}
+  if(document.hidden){window.__ntfPending=false;queued=false;return}
+  window.__ntfPending=true;
+  if(window.__bq&&window.__bq.defer('ntfAsk',maybe,0)){queued=true;return}
+  queued=false;window.__ntfPending=false;
+  save({t:Date.now()});
   T.classList.add('on');T.setAttribute('aria-hidden','false');
   clearTimeout(hideTimer);hideTimer=setTimeout(hide,12000);
  }
  function tap(){hide();try{A.askNotif()}catch(e){}}
  T.addEventListener('click',tap);
  T.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+ window.__ntfPending=eligible();
  setTimeout(maybe,300);
+ setInterval(function(){if(!queued&&!T.classList.contains('on'))maybe()},30000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&!queued&&!T.classList.contains('on'))setTimeout(maybe,300)});
 })();
 </script>
+
 <script>
 (function(){
  ['upT','annT','ntfAsk'].forEach(function(id){
