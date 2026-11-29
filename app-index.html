@@ -2091,5 +2091,22 @@ if(false){(function(){
  setInterval(sched,500);setTimeout(check,3000);setInterval(check,6*3600*1000);
 })();
 </script>
+<script>
+/* عدّاد فتح التطبيق: زيارة مجهولة واحدة إلى GoatCounter (بدون كوكيز ولا معرّف جهاز ولا بيانات شخصية)، مرة كل 30 دقيقة على الأكثر. لإيقافه على جهاز: اضغط 5 مرات متتالية على رقم نسخة التطبيق في «معلومات التطبيق». */
+(function(){
+ if(!window.AndroidApp)return;
+ var NK='islami-tawba.nocount',LK='islami-tawba.lastOpen';
+ try{
+  var v=document.getElementById('aiAppVer'),c=0,t=0;
+  if(v)v.addEventListener('click',function(){var n=Date.now();c=(n-t<2500)?c+1:1;t=n;if(c>=5){c=0;var off=localStorage.getItem(NK)==='1';if(off)localStorage.removeItem(NK);else localStorage.setItem(NK,'1');var o=v.textContent;v.textContent=off?'العد يعمل':'العد متوقف';setTimeout(function(){v.textContent=o},2000)}});
+  if(localStorage.getItem(NK)==='1')return;
+  var n=Date.now(),l=+localStorage.getItem(LK)||0;
+  if(n-l<1800000)return;
+  localStorage.setItem(LK,String(n));
+  var i=new Image();i.referrerPolicy='no-referrer';
+  i.src='https://islami-tawba.goatcounter.com/count?p='+encodeURIComponent('app-open')+'&e=true&t='+encodeURIComponent('فتح التطبيق')+'&rnd='+n;
+ }catch(x){}
+})();
+</script>
 </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     </html>
