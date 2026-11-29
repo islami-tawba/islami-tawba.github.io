@@ -264,6 +264,11 @@ body.light .mode-btn{background:#fdf8e7dd;border-color:#c0a968;color:var(--g)}
 #annT .upI{flex:0 0 auto;width:26px;height:26px;border:1px solid var(--g,#d4af37);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--g,#d4af37)}
 #annT b{color:var(--g,#d4af37);font-weight:700}
 body.light #annT{background:#fffdf4;border-color:var(--g3,#b99a4b);color:#3a2f16}
+#ntfAsk{position:fixed;left:12px;right:12px;margin:0 auto;top:calc(70px + env(safe-area-inset-top,0px));transform:translateY(-200%);z-index:10048;display:flex;align-items:center;gap:10px;width:auto;background:#15110a;border:1px solid var(--g,#d4af37);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.55);color:var(--g2,#f1e3b5);padding:12px 16px;font-size:14px;line-height:1.7;text-align:right;cursor:pointer;opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease;touch-action:none}
+#ntfAsk.on{transform:translateY(0);opacity:1;pointer-events:auto}
+#ntfAsk .upI{flex:0 0 auto;width:26px;height:26px;border:1px solid var(--g,#d4af37);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--g,#d4af37)}
+#ntfAsk b{color:var(--g,#d4af37);font-weight:700}
+body.light #ntfAsk{background:#fffdf4;border-color:var(--g3,#b99a4b);color:#3a2f16;box-shadow:0 10px 26px rgba(120,95,30,.22)}
 body.light #upT{background:#fffdf4;border-color:var(--g3,#b99a4b);color:#3a2f16;box-shadow:0 10px 26px rgba(120,95,30,.22)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -422,6 +427,7 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   <li>شعار التطبيق في الإشعارات بدل الجرس: الأيقونة الصغيرة صارت الشعار، والأيقونة الكبيرة دائرية بالشعار، مع طلب إذن الإشعارات عند أول فتح.</li>
   <li>تصميم المصحف نفسه الآن في الموقع والتطبيق: شريط مزخرف لاسم السورة، وإطار ذهبي بزوايا مزخرفة، والآيات متصلة بعلامات مزخرفة.</li>
   <li>صفحة تحميل للمشاركة على الرابط islami-tawba.github.io/download، وزر «نسخ الرابط» لمشاركتها مع الأهل والأصدقاء، في الموقع والتطبيق.</li>
+  <li>في التطبيق: تنبيه صغير يطلب السماح بالإشعارات لمن لم يسمح بها (مرة كل 3 أيام كحد أقصى)، والتنبيهات تظهر واحدًا بعد الآخر دون أن تتراكم.</li>
   </ul>
   <h2 style="margin:12px 0 8px;font-size:16px">كيف تعمل التنبيهات والأذان</h2>
   <ul style="font-size:14px;margin:0;padding-inline-start:20px;line-height:1.9">
@@ -1992,7 +1998,7 @@ if(false){(function(){
   if(e2){var c=parseInt(cv,10);e2.textContent=(c>0?String(c):'\u0627\u0644\u0645\u062f\u0645\u062c\u0629')}
  }catch(x){}
 })();
-</script><div id="upT" role="button" tabindex="0" aria-live="polite" aria-hidden="true"><span class="upI" aria-hidden="true">↑</span><span id="upTM"></span></div><div id="annT" role="button" tabindex="0" aria-live="polite" aria-hidden="true"><span class="upI" aria-hidden="true">📚</span><span id="annTM"></span></div>
+</script><div id="upT" role="button" tabindex="0" aria-live="polite" aria-hidden="true"><span class="upI" aria-hidden="true">↑</span><span id="upTM"></span></div><div id="ntfAsk" role="button" tabindex="0" aria-live="polite" aria-hidden="true"><span class="upI" aria-hidden="true">🔔</span><span id="ntfAskM"><b>يرجى السماح بالإشعارات</b><br>عشان يوصلك كل جديد وتحديثات التطبيق وتستخدم التطبيق بأفضل حال</span></div><div id="annT" role="button" tabindex="0" aria-live="polite" aria-hidden="true"><span class="upI" aria-hidden="true">📚</span><span id="annTM"></span></div>
 <script>
 /* تنبيه التحديثات: شريط يظهر 15 ثانية، والضغط عليه يبدأ التحديث */
 (function(){
@@ -2009,6 +2015,7 @@ if(false){(function(){
  function hide(){T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
  function show(key,html,act){
   if(key===shownFor)return;
+  if(window.__bnBusy&&window.__bnBusy('upT')){setTimeout(function(){show(key,html,act)},700);return}
   shownFor=key;pending=act;TM.innerHTML=html;
   T.classList.add('on');T.setAttribute('aria-hidden','false');
   clearTimeout(hideTimer);hideTimer=setTimeout(hide,15000);
@@ -2048,6 +2055,7 @@ if(false){(function(){
  function mark(id){try{var a=seen();if(a.indexOf(id)<0){a.push(id);localStorage.setItem(KEY,JSON.stringify(a.slice(-20)))}}catch(e){}}
  function hide(){if(currentId){mark(currentId);currentId=null}T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
  function show(a){
+  if(window.__bnBusy&&window.__bnBusy('annT')){setTimeout(function(){show(a)},700);return}
   currentId=a.id;
   TM.innerHTML='<b>'+a.title+'</b><br>'+a.body;
   pending=function(){var sid=String(a.url||'#secLib').replace('#',''),q=document.querySelector('[data-sec="'+sid+'"]');if(q){q.click()}else if(a.url){location.hash=a.url}};
@@ -2066,8 +2074,38 @@ if(false){(function(){
  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
 })();
 </script><script>
+/* تنبيه صغير يطلب السماح بالإشعارات: داخل التطبيق فقط، فقط لمن لم يسمح، 12 ثانية، يُغلق بالنقر أو السحب، لا يتكرر قبل 3 أيام وبحد أقصى 3 مرات */
 (function(){
- ['upT','annT'].forEach(function(id){
+ var A=window.AndroidApp,T=document.getElementById('ntfAsk');
+ if(!A||!A.notifOk||!A.askNotif||!T)return;
+ var KEY='islami-tawba.nfPrompt',hideTimer=null,shown=false;
+ window.__ntfPending=false;
+ window.__bnBusy=function(id){var a=['upT','annT','ntfAsk'];for(var i=0;i<a.length;i++){if(a[i]===id)continue;var e=document.getElementById(a[i]);if(e&&e.classList.contains('on'))return true}return id!=='ntfAsk'&&!!window.__ntfPending};
+ function st(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+ function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+ function hide(){T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
+ function ok(){try{return !!A.notifOk()}catch(e){return true}}
+ function eligible(){if(ok())return false;var o=st();return !((o.n||0)>=3||(o.t&&Date.now()-o.t<3*86400000))}
+ window.__ntfPending=eligible();
+ function busy(){var u=document.getElementById('upT'),n=document.getElementById('annT');return (u&&u.classList.contains('on'))||(n&&n.classList.contains('on'))}
+ function maybe(){
+  if(shown)return;
+  if(!eligible()){window.__ntfPending=false;return}
+  if(document.hidden){setTimeout(maybe,1000);return}
+  var o=st(),now=Date.now();
+  shown=true;window.__ntfPending=false;save({n:(o.n||0)+1,t:now});
+  T.classList.add('on');T.setAttribute('aria-hidden','false');
+  clearTimeout(hideTimer);hideTimer=setTimeout(hide,12000);
+ }
+ function tap(){hide();try{A.askNotif()}catch(e){}}
+ T.addEventListener('click',tap);
+ T.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+ setTimeout(maybe,300);
+})();
+</script>
+<script>
+(function(){
+ ['upT','annT','ntfAsk'].forEach(function(id){
   var T=document.getElementById(id);if(!T)return;
   var sx=0,sy=0,dx=0,dy=0,on=false,swiped=0;
   T.addEventListener('touchstart',function(e){if(!T.classList.contains('on')||!e.touches[0])return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=dy=0;on=true;T.style.transition='none'},{passive:true});
