@@ -428,6 +428,7 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   <li>تصميم المصحف نفسه الآن في الموقع والتطبيق: شريط مزخرف لاسم السورة، وإطار ذهبي بزوايا مزخرفة، والآيات متصلة بعلامات مزخرفة.</li>
   <li>صفحة تحميل للمشاركة على الرابط islami-tawba.github.io/download، وزر «نسخ الرابط» لمشاركتها مع الأهل والأصدقاء، في الموقع والتطبيق.</li>
   <li>في التطبيق: تنبيه صغير يطلب السماح بالإشعارات لمن لم يسمح بها (مرة كل 3 أيام كحد أقصى)، والتنبيهات تظهر واحدًا بعد الآخر دون أن تتراكم.</li>
+  <li>كل شرائط التنبيه في التطبيق (الإشعارات، تحديث المحتوى أو التطبيق، الإعلانات) في طابور واحد: شريط واحد فقط في كل مرة، والباقي ينتظر دوره.</li>
   </ul>
   <h2 style="margin:12px 0 8px;font-size:16px">كيف تعمل التنبيهات والأذان</h2>
   <ul style="font-size:14px;margin:0;padding-inline-start:20px;line-height:1.9">
@@ -2015,7 +2016,7 @@ if(false){(function(){
  function hide(){T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
  function show(key,html,act){
   if(key===shownFor)return;
-  if(window.__bnBusy&&window.__bnBusy('upT')){setTimeout(function(){show(key,html,act)},700);return}
+  if(window.__bq&&window.__bq.defer('upT:'+key,function(){show(key,html,act)},1))return;
   shownFor=key;pending=act;TM.innerHTML=html;
   T.classList.add('on');T.setAttribute('aria-hidden','false');
   clearTimeout(hideTimer);hideTimer=setTimeout(hide,15000);
@@ -2055,7 +2056,8 @@ if(false){(function(){
  function mark(id){try{var a=seen();if(a.indexOf(id)<0){a.push(id);localStorage.setItem(KEY,JSON.stringify(a.slice(-20)))}}catch(e){}}
  function hide(){if(currentId){mark(currentId);currentId=null}T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
  function show(a){
-  if(window.__bnBusy&&window.__bnBusy('annT')){setTimeout(function(){show(a)},700);return}
+  if(a.id===currentId||seen().indexOf(a.id)>=0)return;
+  if(window.__bq&&window.__bq.defer('annT:'+a.id,function(){show(a)},2))return;
   currentId=a.id;
   TM.innerHTML='<b>'+a.title+'</b><br>'+a.body;
   pending=function(){var sid=String(a.url||'#secLib').replace('#',''),q=document.querySelector('[data-sec="'+sid+'"]');if(q){q.click()}else if(a.url){location.hash=a.url}};
@@ -2074,24 +2076,53 @@ if(false){(function(){
  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
 })();
 </script><script>
+/* طابور موحّد للشرائط: شريط واحد فقط على الشاشة، والبقية تنتظر دورها (الإشعارات أولًا ثم التحديث ثم الإعلان) مع فاصل قصير بعد اختفاء كل شريط */
+(function(){
+ var IDS=['ntfAsk','upT','annT'],GAP=450,q=[],keys={},lastOn=0,pass=null;
+ function anyOn(){for(var i=0;i<IDS.length;i++){var e=document.getElementById(IDS[i]);if(e&&e.classList.contains('on'))return true}return false}
+ function free(pri){
+  if(anyOn()){lastOn=Date.now();return false}
+  if(Date.now()-lastOn<GAP)return false;
+  if(pri>0&&window.__ntfPending)return false;
+  return true;
+ }
+ function pump(){
+  if(!q.length){free(0);return}
+  if(!free(0))return;
+  q.sort(function(a,b){return a.pri-b.pri});
+  var it=null;for(var i=0;i<q.length;i++){if(q[i].pri===0||!window.__ntfPending){it=q.splice(i,1)[0];break}}
+  if(!it)return;
+  delete keys[it.key];pass=it.key;
+  try{it.fn()}catch(e){}
+  pass=null;
+ }
+ setInterval(pump,150);
+ window.__bq={defer:function(key,fn,pri){
+  if(pass===key)return false;
+  if(keys[key])return true;
+  if(!q.length&&free(pri))return false;
+  keys[key]=1;q.push({key:key,fn:fn,pri:pri});return true;
+ }};
+})();
+</script>
+<script>
 /* تنبيه صغير يطلب السماح بالإشعارات: داخل التطبيق فقط، فقط لمن لم يسمح، 12 ثانية، يُغلق بالنقر أو السحب، لا يتكرر قبل 3 أيام وبحد أقصى 3 مرات */
 (function(){
  var A=window.AndroidApp,T=document.getElementById('ntfAsk');
  if(!A||!A.notifOk||!A.askNotif||!T)return;
  var KEY='islami-tawba.nfPrompt',hideTimer=null,shown=false;
  window.__ntfPending=false;
- window.__bnBusy=function(id){var a=['upT','annT','ntfAsk'];for(var i=0;i<a.length;i++){if(a[i]===id)continue;var e=document.getElementById(a[i]);if(e&&e.classList.contains('on'))return true}return id!=='ntfAsk'&&!!window.__ntfPending};
  function st(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
  function hide(){T.classList.remove('on');T.setAttribute('aria-hidden','true');clearTimeout(hideTimer)} T.__hide=hide;
  function ok(){try{return !!A.notifOk()}catch(e){return true}}
  function eligible(){if(ok())return false;var o=st();return !((o.n||0)>=3||(o.t&&Date.now()-o.t<3*86400000))}
  window.__ntfPending=eligible();
- function busy(){var u=document.getElementById('upT'),n=document.getElementById('annT');return (u&&u.classList.contains('on'))||(n&&n.classList.contains('on'))}
  function maybe(){
   if(shown)return;
   if(!eligible()){window.__ntfPending=false;return}
   if(document.hidden){setTimeout(maybe,1000);return}
+  if(window.__bq&&window.__bq.defer('ntfAsk',maybe,0))return;
   var o=st(),now=Date.now();
   shown=true;window.__ntfPending=false;save({n:(o.n||0)+1,t:now});
   T.classList.add('on');T.setAttribute('aria-hidden','false');
