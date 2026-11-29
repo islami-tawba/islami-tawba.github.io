@@ -28,7 +28,7 @@
 *{box-sizing:border-box}
 :root{--g:#d4af37;--g2:#f1e3b5;--g3:#b99a4b;--bg:#0a0907}
 html,body{margin:0;background:var(--bg);color:var(--g2)}
-body{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Arial",serif;line-height:1.9;font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:"PtSalawat","Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Arial",serif;line-height:1.9;font-size:16px;-webkit-text-size-adjust:100%}
 main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px 40px}
 button{font:inherit;color:inherit}
 svg{display:block}
@@ -97,6 +97,7 @@ body.light .salat b{text-shadow:none}
 .clockbar .ck-g{color:var(--g3)}
 body.light .clockbar{background:#fdf8e7dd;border-color:#c0a968;box-shadow:0 2px 10px rgba(120,90,20,.18)}
 @font-face{font-family:'Amiri Quran';font-style:normal;font-weight:400;font-display:swap;src:url(/amiri-quran.woff2) format('woff2')}
+@font-face{font-family:'PtSalawat';font-style:normal;font-weight:400;font-display:swap;unicode-range:U+FDFA;src:url(/amiri-quran.woff2) format('woff2')}
 .sl{font-family:'Amiri Quran','Noto Naskh Arabic','Noto Sans Arabic',serif}
 .qlist{list-style:none;margin:0;padding:0}
 .qs{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 10px;border:0;border-bottom:1px solid #3a2f14;background:none;text-align:start;cursor:pointer;color:inherit;font:inherit;border-radius:4px}
@@ -1876,6 +1877,15 @@ if('serviceWorker' in navigator){(function(){
   T.addEventListener('touchend',end);T.addEventListener('touchcancel',end);
   T.addEventListener('click',function(e){if(Date.now()-swiped<600){e.stopImmediatePropagation();e.preventDefault()}},true);
  });
+})();
+</script>
+<script>
+(function(){
+ var P='\uFDFA',T='\u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645';
+ function sub(){try{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n,a=[];while(n=w.nextNode()){if(n.nodeValue.indexOf(P)>=0&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))a.push(n)}a.forEach(function(x){x.nodeValue=x.nodeValue.split(P).join(T)})}catch(e){}}
+ window.__slFallback=sub;
+ try{if(!document.fonts||!document.fonts.load){sub();return}
+  document.fonts.load('16px PtSalawat',P).then(function(f){if(!f||!f.length)sub()}).catch(sub)}catch(e){sub()}
 })();
 </script>
 </body>
