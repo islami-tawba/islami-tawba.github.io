@@ -407,6 +407,8 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   </button>
   <div id="aiPanel" hidden style="margin-top:12px">
   <p style="font-size:14px;margin:0 0 10px">نسخة التطبيق: <b id="aiAppVer">—</b> · نسخة المحتوى: <b id="aiContentVer">—</b></p>
+  <p id="aiLatest" style="font-size:14px;margin:0 0 10px">آخر إصدار للتطبيق: <b id="aiLatestApp">…</b> · آخر نسخة محتوى: <b id="aiLatestCont">…</b></p>
+  <p id="aiWarn" style="font-size:13px;margin:0 0 10px;color:var(--g,#d4af37)" hidden></p>
   <h2 style="margin:12px 0 8px;font-size:16px">ما الجديد في الإصدار 1.6.4 (إصلاح الإعلان، ويضم كل ما في 1.6.3)</h2>
   <ul style="font-size:14px;margin:0 0 4px;padding-inline-start:20px;line-height:1.9">
     <li>دعم إعلان صغير (Google AdMob) في شاشتي المكتبة والتسبيح فقط، وليس أثناء قراءة القرآن، ويمكن إيقافه عن بُعد، وصفحة سياسة الخصوصية.</li>
@@ -2127,6 +2129,20 @@ if(false){(function(){
  window.__slFallback=sub;
  try{if(!document.fonts||!document.fonts.load){sub();return}
   document.fonts.load('16px PtSalawat',P).then(function(f){if(!f||!f.length)sub()}).catch(sub)}catch(e){sub()}
+})();
+</script>
+<script>
+(function(){
+ function g(u){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+ function newer(n,c){try{var a=String(n).split('.').map(Number),b=String(c).split('.').map(Number);if(a.some(isNaN)||b.some(isNaN))return false;for(var i=0;i<Math.max(a.length,b.length);i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y}return false}catch(e){return false}}
+ var A=window.AndroidApp,av=null,cv=0;
+ try{av=A.appVersion()}catch(e){}try{cv=parseInt(A.contentVersion(),10)||0}catch(e){}
+ var w=document.getElementById('aiWarn'),la=document.getElementById('aiLatestApp'),lc=document.getElementById('aiLatestCont');
+ if(!la||!lc)return;
+ var msgs=[];
+ function upd(){if(w){w.textContent=msgs.join(' ');w.hidden=!msgs.length}}
+ g('https://islami-tawba.github.io/app-version.json').then(function(o){la.textContent=o.versionName||'\u2014';if(av&&o.versionName&&newer(o.versionName,av)){msgs.push('الإصدار المثبّت عندك ('+av+') أقدم من الأحدث ('+o.versionName+'). حمّل التطبيق الجديد من الموقع.');upd()}}).catch(function(){la.textContent='\u2014 (يحتاج إنترنت)'});
+ g('https://islami-tawba.github.io/app-content.json').then(function(o){lc.textContent=o.version||'\u2014';if(cv&&o.version>cv){msgs.push('محتوى التطبيق عندك ('+cv+') أقدم من الأحدث ('+o.version+'). اضغط شريط «يتوفر تحديث للمحتوى» أو أعد فتح التطبيق مع الإنترنت.');upd()}}).catch(function(){lc.textContent='\u2014 (يحتاج إنترنت)'});
 })();
 </script>
 </body>
