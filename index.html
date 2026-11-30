@@ -388,6 +388,20 @@ body.reading{padding-bottom:calc(208px + env(safe-area-inset-bottom,0px))}
 body.barsHide .tw-tabbar{transform:translateY(calc(100% + 30px + env(safe-area-inset-bottom,0px)))}
 body.barsHide .qbar{transform:translateY(calc(var(--tabh,68px) + 100% + 30px + env(safe-area-inset-bottom,0px)))}
 </style>
+<style id="tw42">
+/* ===== content 42: ayah bookmark + bookmarks list ===== */
+.qmarks{margin:0 0 12px;border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:8px 10px;background:linear-gradient(180deg,rgba(212,175,55,.07),transparent)}
+.qmarks[hidden]{display:none}
+.qm-h{font-size:12.5px;color:var(--g3);margin:2px 0 6px;text-align:center;letter-spacing:.6px}
+.qm-row{display:flex;align-items:center;gap:6px;margin:5px 0}
+.qm-b{flex:1;text-align:start;background:none;border:0;color:var(--g2);font:inherit;font-size:16px;padding:8px 6px;cursor:pointer;border-radius:8px}
+.qm-b:active{background:rgba(212,175,55,.14)}
+.qm-x{background:none;border:1px solid rgba(212,175,55,.35);color:var(--g3);border-radius:8px;font:inherit;font-size:12px;line-height:1;padding:7px 9px;cursor:pointer}
+.ay.on{color:var(--g)}
+.qe.on{background:var(--g);color:#0d0b06;border-color:var(--g);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+body.light .ay.on{color:#7a5f18}
+body.light .qe.on{color:#fffdf4;box-shadow:0 0 0 3px rgba(185,154,75,.25)}
+</style>
 </head>
 <body>
 <button type="button" class="mode-btn" id="modeBtn" aria-label="الْوَضْعُ النَّهَارِيُّ"></button>
@@ -494,11 +508,12 @@ body.barsHide .qbar{transform:translateY(calc(var(--tabh,68px) + 100% + 30px + e
   </div>
   <div id="twInfo" style="border:1px solid var(--g2,#c9a227);border-radius:14px;padding:14px;margin-top:14px">
   <span style="font-size:18px;font-weight:700">معلومات الموقع</span>
-  <p style="font-size:14px;margin:10px 0">نسخة التطبيق: <b>1.6.4</b> · نسخة المحتوى: <b>41</b></p>
+  <p style="font-size:14px;margin:10px 0">نسخة التطبيق: <b>1.6.4</b> · نسخة المحتوى: <b>42</b></p>
   <p style="font-size:14px;margin:0 0 10px;line-height:1.9">الإصدار 1.6.4 متاح الآن (إصلاح عرض الإعلان: إعادة المحاولة تلقائيًا)، ويضم كل ما في 1.6.3 والذي فيه، ويضم كل ما في 1.6.2: تحديث محتوى أسرع يكمل في الخلفية ويستأنف عند الفشل، وساعة بنظام ١٢ ساعة، ومكتبة مرقّمة فيها صحيح مسلم وسنن أبي داود، وشريط تنبيه يختفي بعد 15 ثانية أو بسحبه، والمكتبة الإسلامية (كتب الحديث الستة وأولها صحيح البخاري)، وشريط إعلانات بآخر المستجدات، وشعار التطبيق في الإشعارات بدل الجرس، وطلب إذن الإشعارات عند أول فتح.</p>
   <p style="font-size:13px;margin:0 0 10px;line-height:1.9;opacity:.9">الإصدار 1.6.2: يعمل بدون إنترنت، وفيه المكتبة الإسلامية (كتب الحديث الستة وأولها صحيح البخاري)، وشريط إعلانات بآخر المستجدات، وإشعارات بشعار التطبيق بدل الجرس مع طلب الإذن عند أول فتح، وشريط تنبيه أعلى الشاشة يظهر عند توفّر تحديث للمحتوى أو للتطبيق ويبقى 15 ثانية ثم يختفي والضغط عليه يبدأ التحديث فورًا مع فحص دوري كل 5 دقائق أثناء الاستخدام وعند العودة إلى الصفحة، وصفحة المصحف داخل إطار مزخرف (اسم السورة في شريط مزخرف، والآيات متصلة داخل إطار بزوايا مزخرفة، وعلامات نهاية الآيات مزخرفة)، وقسم «معلومات التطبيق» يعرض نسخة التطبيق والمحتوى وطريقة عمل التنبيهات، والأذان بثلاثة أصوات مع تخصيص الوضع والمؤذن لكل صلاة، وتنبيهات الصلاة والأذكار وزر تحديث المحتوى وتكبير الشاشة بإصبعين. التحديث يُثبَّت فوق النسخة القديمة. عند التثبيت سيظهر تحذير من أندرويد لأن التطبيق من خارج متجر Google Play. اسمح بالتثبيت من هذا المصدر لإكماله.</p>
   <h2 style="margin:12px 0 8px;font-size:16px">ما الجديد في الإصدار 1.6.4 (إصلاح الإعلان، ويضم كل ما في 1.6.3)</h2>
     <ul style="font-size:14px;margin:0 0 4px;padding-inline-start:20px;line-height:1.9">
+      <li>علامتان في القرآن: علامة السورة (زر «العلامة») وعلامة الآية (اضغط رقم الآية في نهايتها فيتلوّن ويُحفظ)، وقائمة «علاماتي» في الفهرس للرجوع لأي منهما بضغطة. وشريط التنقّل السفلي يختفي بنزول الصفحة ويرجع بالطلوع في كل صفحات الموقع والتطبيق.</li>
       <li>بدأنا نعدّ زيارات صفحة التحميل وعدد ضغطات التحميل بأرقام مجهولة الهوية: بدون كوكيز وبدون أي بيانات شخصية، وتبدأ الأرقام من يوم النشر.</li>
       <li>صفحة قراءة القرآن بروح المصحف: إطار مزدوج مزخرف، وترويسة السورة بنوعها وعدد آياتها ورقم الجزء، ونص متصل بعلامات نهاية آية دائرية، ورقم الجزء في أسفل الصفحة. وقائمة الهامبرغر صارت للأدوات فقط (التنبيهات، الإعدادات، مشاركة التطبيق، عن التطبيق)، وبقيت كل أقسام المحتوى في الشريط السفلي وقائمة «المزيد».</li>
       <li>شريط تنقّل سفلي بخمسة أقسام (الرئيسية، الأذكار، التسبيح، القرآن، المزيد)، وصفحة رئيسية جديدة تعرض سلسلة زيارتك اليومية مع دعاء اليوم.</li>
@@ -582,6 +597,7 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
   <div class="sec" id="secQuran" hidden>
   <h2>الْمُصْحَفُ الشَّرِيفُ</h2>
   <div class="anote">بِالرَّسْمِ الْعُثْمَانِيِّ — نَصٌّ مُوَثَّقٌ مِنْ مَشْرُوعِ تَنْزِيل، يُحْفَظُ عَلَى جِهَازِكَ وَيَعْمَلُ بِلَا إِنْتَرْنِت</div>
+  <div class="qmarks" id="qMarks" hidden></div>
   <ul class="qlist" id="qIndex"></ul>
   <div id="qRead" hidden>
     <div class="qr-head">
@@ -879,16 +895,17 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
       b.onclick=function(){openSurah(s.n)};
       li.appendChild(b);qIndex.appendChild(li);
     });
-    function openSurah(n){
+    renderMarks();
+    function openSurah(n,ay){
       cur=n;
       if(aEl&&!aEl.paused){try{aEl.pause()}catch(e){}}
       qIndex.hidden=true;qRead.hidden=false;document.body.classList.add('reading');document.body.classList.remove('barsHide');qErr.hidden=true;qText.innerHTML='';qTitle.textContent='…';qMeta.textContent='';qBism.style.display='none';
       var k=partOf(n);
       var p=cache[k]?Promise.resolve(cache[k]):fetch(QB+'q'+k+'.json').then(function(r){if(!r.ok)throw new Error('net');return r.json()}).then(function(j){cache[k]=j;return j});
-      p.then(function(j){renderSurah(j,n)}).catch(function(){qErr.hidden=false;qTitle.textContent=''});
+      p.then(function(j){renderSurah(j,n,ay)}).catch(function(){qErr.hidden=false;qTitle.textContent=''});
       window.scrollTo(0,0);
     }
-    function renderSurah(j,n){
+    function renderSurah(j,n,ay){
       var s=null;j.surahs.forEach(function(x){if(x.n===n)s=x});
       if(!s){qErr.hidden=false;return}
       qTitle.textContent=s.name;
@@ -898,17 +915,20 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
       if(n!==1&&n!==9){qBism.textContent=BISM;qBism.style.display=''}
       var frag=document.createDocumentFragment();
       s.a.forEach(function(t,i){
-        frag.appendChild(document.createTextNode(t+' '));
+        var w=document.createElement('span');w.className='ay';w.setAttribute('data-a',String(i+1));
+        w.appendChild(document.createTextNode(t+' '));
         var e=document.createElement('span');e.className='qe';e.textContent=ard(i+1);
-        frag.appendChild(e);frag.appendChild(document.createTextNode(' '));
+        w.appendChild(e);w.appendChild(document.createTextNode(' '));
+        frag.appendChild(w);
       });
       qText.innerHTML='';qText.appendChild(frag);
       $('qPrev').disabled=(n<=1);$('qNext').disabled=(n>=114);
-      markLbl();audioLbl();
+      markLbl();audioLbl();paintAyahs();
+      if(ay){setTimeout(function(){var w=qText.querySelector('.ay[data-a="'+ay+'"]');if(w&&w.scrollIntoView){try{w.scrollIntoView({block:'center'})}catch(e){}}},260)}
       var fr=$('qFrame');if(fr&&fr.scrollIntoView){try{fr.scrollIntoView({block:'start'})}catch(e){}}
       setTimeout(function(){document.body.classList.remove('barsHide');try{document.dispatchEvent(new Event('tw:reading'))}catch(e){}},420);
     }
-    function back(){if(aEl&&!aEl.paused){try{aEl.pause()}catch(e){}}qRead.hidden=true;qIndex.hidden=false;document.body.classList.remove('reading');window.scrollTo(0,0)}
+    function back(){if(aEl&&!aEl.paused){try{aEl.pause()}catch(e){}}qRead.hidden=true;qIndex.hidden=false;document.body.classList.remove('reading');renderMarks();window.scrollTo(0,0)}
     var qbk=$('qBack');if(qbk)qbk.onclick=back;
 
     // ---- reading bar: audio, font size, bookmark, index ----
@@ -931,8 +951,67 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
     if($('qMarkBtn'))$('qMarkBtn').onclick=function(){
       var m=0;try{m=+localStorage.getItem(mK)||0}catch(e){}
       try{if(m===cur){localStorage.removeItem(mK);if(window.twToast)window.twToast('أُزِيلَتِ الْعَلَامَة')}else{localStorage.setItem(mK,String(cur));if(window.twToast)window.twToast('حُفِظَتِ الْعَلَامَة')}}catch(e){}
-      markLbl();
+      markLbl();renderMarks();
     };
+
+    // ---- ayah bookmarks + bookmarks list ----
+    var aK='twQAyah';
+    function nameOf(n){for(var i=0;i<QINDEX.length;i++)if(QINDEX[i].n===n)return QINDEX[i].name;return ''}
+    function aMarks(){try{var a=JSON.parse(localStorage.getItem(aK)||'[]');return Object.prototype.toString.call(a)==='[object Array]'?a:[]}catch(e){return[]}}
+    function aHas(s,a){var l=aMarks();for(var i=0;i<l.length;i++)if(+l[i].s===+s&&+l[i].a===+a)return true;return false}
+    function paintAyahs(){if(!qText)return;[].forEach.call(qText.querySelectorAll('.ay'),function(w){
+      var a=+w.getAttribute('data-a'),on=aHas(cur,a);
+      w.classList.toggle('on',on);var m=w.querySelector('.qe');if(m)m.classList.toggle('on',on)})}
+    function aToggle(s,a){
+      var l=aMarks(),ix=-1;
+      for(var i=0;i<l.length;i++)if(+l[i].s===+s&&+l[i].a===+a)ix=i;
+      if(ix<0){l.push({s:+s,a:+a})}else{l.splice(ix,1)}
+      try{localStorage.setItem(aK,JSON.stringify(l.slice(-40)))}catch(e){}
+      paintAyahs();renderMarks();
+    }
+    function renderMarks(){
+      var box=$('qMarks');if(!box)return;
+      var mk=0;try{mk=+localStorage.getItem(mK)||0}catch(e){}
+      var l=aMarks();
+      if(!mk&&!l.length){box.hidden=true;box.innerHTML='';return}
+      var h='<div class="qm-h">عَلَامَاتِي</div>';
+      if(mk)h+='<div class="qm-row"><button type="button" class="qm-b" data-s="'+mk+'">مُتَابَعَةُ الْقِرَاءَة · '+nameOf(mk)+'</button><button type="button" class="qm-x" data-rm="s" aria-label="حَذْفُ الْعَلَامَة">✕</button></div>';
+      l.forEach(function(x){
+        h+='<div class="qm-row"><button type="button" class="qm-b" data-s="'+x.s+'" data-a="'+x.a+'">'+nameOf(x.s)+' · الْآيَة '+ard(x.a)+'</button>'+
+           '<button type="button" class="qm-x" data-rm="a" data-s="'+x.s+'" data-a="'+x.a+'" aria-label="حَذْفُ الْعَلَامَة">✕</button></div>';
+      });
+      box.innerHTML=h;box.hidden=false;
+    }
+    if(qText)qText.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==qText){
+        if(t.className&&(''+t.className).indexOf('qe')>=0){
+          var w=t.parentNode;if(!w||!w.getAttribute)return;
+          var a=+w.getAttribute('data-a');if(!a)return;
+          aToggle(cur,a);
+          if(window.twToast)window.twToast(aHas(cur,a)?'عُلِّمَتِ الْآيَة '+ard(a):'أُزِيلَتْ عَلَامَةُ الْآيَة '+ard(a));
+          return;
+        }
+        t=t.parentNode;
+      }
+    });
+    var qmb=$('qMarks');
+    if(qmb)qmb.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==qmb){
+        if(t.className&&(''+t.className).indexOf('qm-x')>=0){
+          var rm=t.getAttribute('data-rm');
+          if(rm==='s'){try{localStorage.removeItem(mK)}catch(e){}markLbl()}
+          else{aToggle(+t.getAttribute('data-s'),+t.getAttribute('data-a'))}
+          renderMarks();return;
+        }
+        if(t.className&&(''+t.className).indexOf('qm-b')>=0){
+          var sn=+t.getAttribute('data-s'),an=+t.getAttribute('data-a')||0;
+          openSurah(sn,an);return;
+        }
+        t=t.parentNode;
+      }
+    });
     $('qPrev').onclick=function(){if(cur>1)openSurah(cur-1)};
     $('qNext').onclick=function(){if(cur<114)openSurah(cur+1)};
   }
@@ -2114,7 +2193,9 @@ if('serviceWorker' in navigator){(function(){
     if(id!=='secQuran')document.body.classList.remove('reading');
     [].forEach.call(document.querySelectorAll('#twTabbar button'),function(b){b.classList.toggle('on',b.getAttribute('data-sec')===id)});
     closeMenu();
+    document.body.classList.remove('barsHide');
     try{window.scrollTo(0,0)}catch(e){}
+    try{document.dispatchEvent(new Event('tw:sec'))}catch(e){}
   };
   try{var tb=el('twTabbar');if(tb)document.documentElement.style.setProperty('--tabh',tb.getBoundingClientRect().height+'px')}catch(e){}
   document.addEventListener('click',function(e){
@@ -2184,17 +2265,23 @@ if('serviceWorker' in navigator){(function(){
 <script>
 /* content 41: while reading, bars slide away on scroll down and come back on scroll up */
 (function(){
- var lastY=window.scrollY||0,acc=0,TH=14;
- function isReading(){return document.body.classList.contains('reading')}
+ var lastY=window.scrollY||0,acc=0,TH=18,graceUntil=0,userUntil=0;
  function show(){if(document.body.classList.contains('barsHide'))document.body.classList.remove('barsHide')}
+ function canScroll(){var h=Math.max(document.documentElement.scrollHeight||0,document.body.scrollHeight||0);return h-window.innerHeight>80}
+ function reset(){show();lastY=window.scrollY||0;acc=0;graceUntil=Date.now()+1200}
+ function touch(){userUntil=Date.now()+800}
+ window.addEventListener('touchmove',touch,{passive:true});
+ window.addEventListener('wheel',touch,{passive:true});
  window.addEventListener('scroll',function(){
   var y=window.scrollY||0,d=y-lastY;lastY=y;
-  if(!isReading()){show();acc=0;return}
-  if(y<50){show();acc=0;return}
+  if(Date.now()<graceUntil||Date.now()>userUntil){acc=0;return}
+  if(!canScroll()||y<50){show();acc=0;return}
   if(d>0){acc+=d;if(acc>TH){document.body.classList.add('barsHide');acc=0}}
   else if(d<0){acc+=d;if(acc<-TH){show();acc=0}}
  },{passive:true});
- document.addEventListener('tw:reading',function(){show();lastY=window.scrollY||0;acc=0});
+ window.addEventListener('resize',function(){if(!canScroll())show()},{passive:true});
+ document.addEventListener('tw:reading',reset);
+ document.addEventListener('tw:sec',reset);
 })();
 </script>
 </body>
