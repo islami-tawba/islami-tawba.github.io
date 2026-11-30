@@ -314,6 +314,23 @@ body.pbk .sec,body.pgr .sec{color:var(--g2)}
 .apr .apo button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border-radius:12px;border:1.5px solid rgba(201,162,39,.45);background:transparent;color:var(--g2);font:inherit;font-size:15px}
 .apr .apo button i{width:18px;height:18px;border-radius:50%;border:1px solid var(--g);display:inline-block}
 .apr .apo button.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset;color:var(--g)}
+
+/* content 44: high contrast text */
+body.pbk{--g:#f0c53c;--g2:#fff1c8;--g3:#e6cf85}
+body.pgr{--g:#f6cf45;--g2:#fff6d8;--g3:#f0dc9a}
+body.light{--g:#6b5300;--g2:#2a2208;--g3:#574610}
+.tw-tabbar button,body.light .tw-tabbar button{color:var(--g3)}
+.tw-tabbar button.on,body.light .tw-tabbar button.on{color:var(--g)}
+.apr .apl{opacity:1}
+body .qbar .qb{color:var(--g3)}
+body .qbar .qb.on{color:var(--g)}
+body .qbar .qbi{color:var(--g)!important}
+body.light .tw-streak .t{color:var(--g3)!important}
+body .qbar .qb span{opacity:1}
+body .tw-streak .t{color:var(--g3)}
+body .foot,body .foot[style]{color:var(--g3);opacity:1!important}
+.apr p,.apr .apl{opacity:1!important}
+body.light{--g:#5e4800;--g2:#231c05;--g3:#4d3d0c}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="7-apple-touch-icon.png">
@@ -554,6 +571,7 @@ body.light .qe.on{color:#fffdf4;box-shadow:0 0 0 3px rgba(185,154,75,.25)}
   <ul style="font-size:14px;margin:0 0 4px;padding-inline-start:20px;line-height:1.9">
       <li>علامتان في القرآن: علامة السورة (زر «العلامة») وعلامة الآية (اضغط رقم الآية في نهايتها فيتلوّن ويُحفظ)، وقائمة «علاماتي» في الفهرس للرجوع لأي منهما بضغطة. وشريط التنقّل السفلي يختفي بنزول الصفحة ويرجع بالطلوع في كل صفحات الموقع والتطبيق.</li>
       <li>خيارات المظهر في «إعدادات التطبيق»: للوضع الليلي أسود أو رمادي غامق، وللنهاري أبيض أو الكريمي، ويُحفظ اختيارك على الجهاز ويشمل كل صفحات التطبيق. زر الشمس والقمر يبدّل بين الليل والنهار فقط.</li>
+      <li>رفعنا وضوح الخط والألوان في الأوضاع الأربعة (الأسود والرمادي الغامق والأبيض والكريمي) لتصل نسبة التباين للنص إلى 7:1 أو أكثر، مع تفتيح النصوص الصغيرة والأسماء تحت الأزرار.</li>
       <li>بعد ضغط شريط «تحديث المحتوى» يكمل التطبيق التحديث ثم يعيد تحميل نفسه تلقائيًا، فلا حاجة لإغلاقه وفتحه يدويًا.</li>
       <li>بدأنا نعدّ زيارات صفحة التحميل وعدد ضغطات التحميل بأرقام مجهولة الهوية: بدون كوكيز وبدون أي بيانات شخصية، وتبدأ الأرقام من يوم النشر.</li>
       <li>صفحة قراءة القرآن بروح المصحف: إطار مزدوج مزخرف، وترويسة السورة بنوعها وعدد آياتها ورقم الجزء، ونص متصل بعلامات نهاية آية دائرية، ورقم الجزء في أسفل الصفحة. وقائمة الهامبرغر صارت للأدوات فقط (التنبيهات، الإعدادات، مشاركة التطبيق، عن التطبيق)، وبقيت كل أقسام المحتوى في الشريط السفلي وقائمة «المزيد».</li>
