@@ -317,11 +317,63 @@ body.light .tw-quick button{background:#fdf8e7;border-color:#c0a968}
 body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(185,154,75,.9),inset 0 0 0 13px var(--bg),inset 0 0 0 14px rgba(185,154,75,.35)}
 </style><style>.adslot{display:none;box-sizing:border-box;width:320px;max-width:100%;height:50px;margin:14px auto}.adslot.on{display:block}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"إسلامي توبة","alternateName":["Islami Tawba","إسلامي توبة - مسبحة وأذكار"],"url":"https://islami-tawba.github.io/","inLanguage":"ar"}</script>
+<style id="tw41">
+/* ===== content 41: mushaf reading page + nav split ===== */
+.qr-title{font-size:29px;line-height:1.65;letter-spacing:.3px}
+.qr-meta{font-size:14.5px;margin:2px 0 10px;color:var(--g3);letter-spacing:.2px}
+.qbism{font-size:27px;margin:14px 0 2px;color:var(--g)}
+.qtext{font-size:28px;line-height:2.5;text-align:justify;text-align-last:center}
+.qe{min-width:2em;height:2em;border:1.3px solid var(--g);color:var(--g);font-size:.56em;background:radial-gradient(circle,rgba(212,175,55,.14),transparent 70%)}
+.qframe{padding:34px 18px 22px}
+.qfoot{display:flex;align-items:center;justify-content:center;gap:10px;margin:24px 0 2px;color:var(--g3);font-size:13px;font-family:'Amiri Quran',serif}
+.qfoot:empty{display:none}
+.qfoot::before,.qfoot::after{content:'';height:1px;width:46px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.75))}
+.qfoot::after{background:linear-gradient(270deg,transparent,rgba(212,175,55,.75))}
+.tw-toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:10080;background:#1b1608;border:1px solid var(--g);color:var(--g2);font-size:14px;padding:10px 16px;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.5);max-width:86vw;text-align:center}
+body.light .tw-toast{background:#fdf8e7;color:#4a3a0d}
+</style>
+<style id="tw41b">
+/* ===== content 41b: cartouche header + reading bar ===== */
+.qcart{display:block;width:fit-content;max-width:100%;margin:0 auto 6px;position:relative;padding:12px 26px;border:1.5px solid var(--g);border-radius:12px;background:linear-gradient(180deg,rgba(212,175,55,.15),rgba(212,175,55,.03));box-shadow:inset 0 0 0 2px rgba(212,175,55,.18)}
+.qcart::before,.qcart::after{content:'';position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;background:var(--bg);border:1.5px solid var(--g);transform:rotate(45deg)}
+.qcart::before{left:-6px}.qcart::after{right:-6px}
+.qcart .qr-title{font-size:26px;line-height:1.5}
+.qcart .qr-meta{font-size:13.5px;margin:4px 0 0;color:var(--g3)}
+.qr-head{justify-content:center}
+.qbar{position:fixed;left:0;right:0;bottom:calc(var(--tabh,68px) + env(safe-area-inset-bottom,0px));z-index:10055;display:none;align-items:center;justify-content:space-around;gap:2px;padding:5px 6px;background:#0d0b06f7;border-top:1px solid #3a2f14;box-shadow:0 -6px 18px rgba(0,0,0,.45)}
+body.reading .qbar{display:flex}
+body.light .qbar{background:#fdf8e7f7;border-top-color:#c0a968}
+.qbar .qb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#a8894a;font:inherit;font-size:11px;padding:4px 8px;cursor:pointer;border-radius:8px}
+.qbar .qb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.qbar .qb.on{color:var(--g)}
+.qbar .qbf{flex-direction:row;gap:6px;align-items:center}
+.qbar .qbi{background:none;border:1px solid #5a4a1e;color:#c9a227;border-radius:8px;font:inherit;font-size:15px;line-height:1;padding:7px 10px;cursor:pointer}
+body.light .qbar .qbi{border-color:#c0a968;color:#7a5f18}
+body.reading{padding-bottom:186px}
+</style>
+<style id="tw41c">
+#shLink{white-space:nowrap;unicode-bidi:isolate;direction:ltr;display:inline-block;font-size:13.5px}
+
+/* ===== content 41c: opaque bars, no footer bleed ===== */
+.tw-tabbar{background:#0d0b06}
+body.light .tw-tabbar{background:#fdf8e7}
+.qbar{background:#0d0b06}
+body.light .qbar{background:#fdf8e7}
+body.reading #shareApp{margin-top:22px}
+body{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+body.reading{padding-bottom:calc(208px + env(safe-area-inset-bottom,0px))}
+</style>
+<style id="tw41d">
+/* ===== content 41d: bars hide on scroll down while reading ===== */
+.tw-tabbar,.qbar{transition:transform .26s ease}
+body.barsHide .tw-tabbar{transform:translateY(calc(100% + 30px + env(safe-area-inset-bottom,0px)))}
+body.barsHide .qbar{transform:translateY(calc(var(--tabh,68px) + 100% + 30px + env(safe-area-inset-bottom,0px)))}
+</style>
 </head>
 <body>
 <button type="button" class="mode-btn" id="modeBtn" aria-label="الْوَضْعُ النَّهَارِيُّ"></button>
 <button type="button" class="menu-btn" id="menuBtn" aria-label="الْقَائِمَةُ" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div class="menu-pop" id="menuPop" role="menu"><button type="button" data-sec="secQuran" role="menuitem">الْمُصْحَفُ الشَّرِيفُ</button><button type="button" data-sec="secAudio" role="menuitem">الْمُصْحَفُ صَوْتًا</button><button type="button" class="cur" data-sec="secTasbih" role="menuitem">التَّسْبِيحُ وَالْأَذْكَارُ</button><button type="button" data-sec="secDuas" role="menuitem">أَدْعِيَةٌ قُرْآنِيَّةٌ</button><button type="button" data-sec="secPrayer" role="menuitem">مَوَاعِيدُ الصَّلَاةِ</button><button type="button" data-sec="secAdhkar" role="menuitem">الْأَذْكَارُ الْإِسْلَامِيَّةُ</button><button type="button" data-sec="secLib" role="menuitem"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg>المَكْتَبَةُ الإِسْلَامِيَّةُ</span></button><button type="button" data-sec="secQibla" role="menuitem">اتِّجَاهُ الْقِبْلَةِ</button><button type="button" data-sec="secNotifApp" role="menuitem" id="menuNotif" style="display:none"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2H4.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>التنبيهات</span></button><button type="button" data-sec="secApp" role="menuitem" id="menuApp" style="display:none">إعدادات التطبيق</button><button type="button" data-sec="secWeb" role="menuitem" id="menuWeb" style="display:none"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2H4.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>التنبيهات</span></button></div>
+<div class="menu-pop" id="menuPop" role="menu"><button type="button" data-sec="secNotifApp" role="menuitem" id="menuNotif" style="display:none"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2H4.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>التنبيهات</span></button><button type="button" data-sec="secApp" role="menuitem" id="menuApp" style="display:none"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3M12 17.8v3M3.2 12h3M17.8 12h3M5.8 5.8l2.1 2.1M16.1 16.1l2.1 2.1M18.2 5.8l-2.1 2.1M7.9 16.1l-2.1 2.1"/></svg>إعدادات التطبيق</span></button><button type="button" role="menuitem" id="twShareBtn"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8 15.8 6.7M8.2 13.2l7.6 4.1"/></svg>مشاركة التطبيق</span></button><button type="button" role="menuitem" id="twAboutBtn"><span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/></svg>عن التطبيق</span></button></div>
 <div class="clockbar" id="clockbar" aria-label="السَّاعَةُ وَالتَّارِيخُ"><span class="ck-time" id="ckTime">--:--:--</span><span class="ck-line" aria-hidden="true"></span><span class="ck-dates"><span class="ck-h" id="ckHijri"></span><span class="ck-g" id="ckGreg"></span></span></div>
 <main>
   <div class="salat"><b>صَلُّوا عَلَى النَّبِيِّ ﷺ</b><span>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ</span><button type="button" class="salat-btn" id="salatBtn" aria-label="تَشْغِيلُ الصَّوْتِ / إِيقَافُهُ"><svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></div>
@@ -464,6 +516,8 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   <p style="font-size:13px;margin:0 0 10px;line-height:1.9;opacity:.9">الإصدار 1.6.2: يعمل بدون إنترنت، وفيه المكتبة الإسلامية (كتب الحديث الستة وأولها صحيح البخاري)، وشريط إعلانات بآخر المستجدات، وإشعارات بشعار التطبيق بدل الجرس مع طلب الإذن عند أول فتح، وشريط تنبيه أعلى الشاشة يظهر عند توفّر تحديث للمحتوى أو للتطبيق ويبقى 15 ثانية ثم يختفي والضغط عليه يبدأ التحديث فورًا مع فحص دوري كل 5 دقائق أثناء الاستخدام وعند العودة إلى الصفحة، وصفحة المصحف داخل إطار مزخرف (اسم السورة في شريط مزخرف، والآيات متصلة داخل إطار بزوايا مزخرفة، وعلامات نهاية الآيات مزخرفة)، وقسم «معلومات التطبيق» يعرض نسخة التطبيق والمحتوى وطريقة عمل التنبيهات، والأذان بثلاثة أصوات مع تخصيص الوضع والمؤذن لكل صلاة، وتنبيهات الصلاة والأذكار وزر تحديث المحتوى وتكبير الشاشة بإصبعين. التحديث يُثبَّت فوق النسخة القديمة. عند التثبيت سيظهر تحذير من أندرويد لأن التطبيق من خارج متجر Google Play. اسمح بالتثبيت من هذا المصدر لإكماله.</p>
   <h2 style="margin:12px 0 8px;font-size:16px">ما الجديد في الإصدار 1.6.4 (إصلاح الإعلان، ويضم كل ما في 1.6.3)</h2>
   <ul style="font-size:14px;margin:0 0 4px;padding-inline-start:20px;line-height:1.9">
+      <li>بدأنا نعدّ زيارات صفحة التحميل وعدد ضغطات التحميل بأرقام مجهولة الهوية: بدون كوكيز وبدون أي بيانات شخصية، وتبدأ الأرقام من يوم النشر.</li>
+      <li>صفحة قراءة القرآن بروح المصحف: إطار مزدوج مزخرف، وترويسة السورة بنوعها وعدد آياتها ورقم الجزء، ونص متصل بعلامات نهاية آية دائرية، ورقم الجزء في أسفل الصفحة. وقائمة الهامبرغر صارت للأدوات فقط (التنبيهات، الإعدادات، مشاركة التطبيق، عن التطبيق)، وبقيت كل أقسام المحتوى في الشريط السفلي وقائمة «المزيد».</li>
       <li>شريط تنقّل سفلي بخمسة أقسام (الرئيسية، الأذكار، التسبيح، القرآن، المزيد)، وصفحة رئيسية جديدة تعرض سلسلة زيارتك اليومية مع دعاء اليوم.</li>
     <li>دعم إعلان صغير (Google AdMob) في شاشتي المكتبة والتسبيح فقط، وليس أثناء قراءة القرآن، ويمكن إيقافه عن بُعد، وصفحة سياسة الخصوصية.</li>
     <li>تحديث المحتوى أسرع وأوثق: يستكمل من حيث توقف، ويعيد المحاولة تلقائيًا، ويعمل في الخلفية: اضغط «تحديث» ثم اخرج من التطبيق وارجع لتجده جاهزًا، ولا يدّعي انقطاع الإنترنت إلا إذا انقطع فعلًا، مع عرض تقدّم التحميل.</li>
@@ -598,20 +652,25 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
   <ul class="qlist" id="qIndex"></ul>
   <div id="qRead" hidden>
     <div class="qr-head">
-      <button type="button" class="btn ghost" id="qBack">الْفَهْرَسُ</button>
       <div class="qr-nav">
         <button type="button" class="btn ghost" id="qPrev">السَّابِقَةُ</button>
         <button type="button" class="btn ghost" id="qNext">التَّالِيَةُ</button>
       </div>
     </div>
-    <div class="qband"><span class="qband-l" aria-hidden="true"></span><div class="qr-title" id="qTitle"></div><span class="qband-r" aria-hidden="true"></span></div>
-    <div class="qr-meta" id="qMeta"></div>
-    <div class="qframe">
+    <div class="qframe" id="qFrame">
       <span class="qcorner qc-tl" aria-hidden="true"></span><span class="qcorner qc-tr" aria-hidden="true"></span>
       <span class="qcorner qc-bl" aria-hidden="true"></span><span class="qcorner qc-br" aria-hidden="true"></span>
+      <div class="qcart"><div class="qr-title" id="qTitle"></div><div class="qr-meta" id="qMeta"></div></div>
       <div class="qbism" id="qBism"></div>
       <div class="qerr" id="qErr" hidden>تَعَذَّرَ التَّحْمِيلُ. تَأَكَّدْ مِنَ الْإِنْتَرْنِتِ ثُمَّ أَعِدِ الْمُحَاوَلَةَ.</div>
       <div class="qtext" id="qText"></div>
+      <div class="qfoot" id="qFoot"></div>
+    </div>
+    <div class="qbar" id="qBar" aria-label="أَدَوَاتُ الْقِرَاءَة">
+      <button type="button" class="qb" id="qAudioBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4.5" height="7" rx="2"/><rect x="17" y="13.5" width="4.5" height="7" rx="2"/></svg><span id="qAudioLbl">الصَّوْت</span></button>
+      <div class="qb qbf"><button type="button" class="qbi" id="qFontMinus" aria-label="تَصْغِيرُ الْخَطّ">أ−</button><button type="button" class="qbi" id="qFontPlus" aria-label="تَكْبِيرُ الْخَطّ">أ+</button></div>
+      <button type="button" class="qb" id="qMarkBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span id="qMarkLbl">الْعَلَامَة</span></button>
+      <button type="button" class="qb" id="qIndexBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>الْفِهْرِس</span></button>
     </div>
   </div>
   </div>
@@ -865,15 +924,16 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
 ;(function(){
   var QINDEX=[{"n":1,"name":"سُورَةُ ٱلْفَاتِحَةِ","type":"مكية","c":7},{"n":2,"name":"سُورَةُ البَقَرَةِ","type":"مدنية","c":286},{"n":3,"name":"سُورَةُ آلِ عِمۡرَانَ","type":"مدنية","c":200},{"n":4,"name":"سُورَةُ النِّسَاءِ","type":"مدنية","c":176},{"n":5,"name":"سُورَةُ المَائـِدَةِ","type":"مدنية","c":120},{"n":6,"name":"سُورَةُ الأَنۡعَامِ","type":"مكية","c":165},{"n":7,"name":"سُورَةُ الأَعۡرَافِ","type":"مكية","c":206},{"n":8,"name":"سُورَةُ الأَنفَالِ","type":"مدنية","c":75},{"n":9,"name":"سُورَةُ التَّوۡبَةِ","type":"مدنية","c":129},{"n":10,"name":"سُورَةُ يُونُسَ","type":"مكية","c":109},{"n":11,"name":"سُورَةُ هُودٍ","type":"مكية","c":123},{"n":12,"name":"سُورَةُ يُوسُفَ","type":"مكية","c":111},{"n":13,"name":"سُورَةُ الرَّعۡدِ","type":"مدنية","c":43},{"n":14,"name":"سُورَةُ إِبۡرَاهِيمَ","type":"مكية","c":52},{"n":15,"name":"سُورَةُ الحِجۡرِ","type":"مكية","c":99},{"n":16,"name":"سُورَةُ النَّحۡلِ","type":"مكية","c":128},{"n":17,"name":"سُورَةُ الإِسۡرَاءِ","type":"مكية","c":111},{"n":18,"name":"سُورَةُ الكَهۡفِ","type":"مكية","c":110},{"n":19,"name":"سُورَةُ مَرۡيَمَ","type":"مكية","c":98},{"n":20,"name":"سُورَةُ طه","type":"مكية","c":135},{"n":21,"name":"سُورَةُ الأَنبِيَاءِ","type":"مكية","c":112},{"n":22,"name":"سُورَةُ الحَجِّ","type":"مدنية","c":78},{"n":23,"name":"سُورَةُ المُؤۡمِنُونَ","type":"مكية","c":118},{"n":24,"name":"سُورَةُ النُّورِ","type":"مدنية","c":64},{"n":25,"name":"سُورَةُ الفُرۡقَانِ","type":"مكية","c":77},{"n":26,"name":"سُورَةُ الشُّعَرَاءِ","type":"مكية","c":227},{"n":27,"name":"سُورَةُ النَّمۡلِ","type":"مكية","c":93},{"n":28,"name":"سُورَةُ القَصَصِ","type":"مكية","c":88},{"n":29,"name":"سُورَةُ العَنكَبُوتِ","type":"مكية","c":69},{"n":30,"name":"سُورَةُ الرُّومِ","type":"مكية","c":60},{"n":31,"name":"سُورَةُ لُقۡمَانَ","type":"مكية","c":34},{"n":32,"name":"سُورَةُ السَّجۡدَةِ","type":"مكية","c":30},{"n":33,"name":"سُورَةُ الأَحۡزَابِ","type":"مدنية","c":73},{"n":34,"name":"سُورَةُ سَبَإٍ","type":"مكية","c":54},{"n":35,"name":"سُورَةُ فَاطِرٍ","type":"مكية","c":45},{"n":36,"name":"سُورَةُ يسٓ","type":"مكية","c":83},{"n":37,"name":"سُورَةُ الصَّافَّاتِ","type":"مكية","c":182},{"n":38,"name":"سُورَةُ صٓ","type":"مكية","c":88},{"n":39,"name":"سُورَةُ الزُّمَرِ","type":"مكية","c":75},{"n":40,"name":"سُورَةُ غَافِرٍ","type":"مكية","c":85},{"n":41,"name":"سُورَةُ فُصِّلَتۡ","type":"مكية","c":54},{"n":42,"name":"سُورَةُ الشُّورَىٰ","type":"مكية","c":53},{"n":43,"name":"سُورَةُ الزُّخۡرُفِ","type":"مكية","c":89},{"n":44,"name":"سُورَةُ الدُّخَانِ","type":"مكية","c":59},{"n":45,"name":"سُورَةُ الجَاثِيَةِ","type":"مكية","c":37},{"n":46,"name":"سُورَةُ الأَحۡقَافِ","type":"مكية","c":35},{"n":47,"name":"سُورَةُ مُحَمَّدٍ","type":"مدنية","c":38},{"n":48,"name":"سُورَةُ الفَتۡحِ","type":"مدنية","c":29},{"n":49,"name":"سُورَةُ الحُجُرَاتِ","type":"مدنية","c":18},{"n":50,"name":"سُورَةُ قٓ","type":"مكية","c":45},{"n":51,"name":"سُورَةُ الذَّارِيَاتِ","type":"مكية","c":60},{"n":52,"name":"سُورَةُ الطُّورِ","type":"مكية","c":49},{"n":53,"name":"سُورَةُ النَّجۡمِ","type":"مكية","c":62},{"n":54,"name":"سُورَةُ القَمَرِ","type":"مكية","c":55},{"n":55,"name":"سُورَةُ الرَّحۡمَٰن","type":"مدنية","c":78},{"n":56,"name":"سُورَةُ الوَاقِعَةِ","type":"مكية","c":96},{"n":57,"name":"سُورَةُ الحَدِيدِ","type":"مدنية","c":29},{"n":58,"name":"سُورَةُ المُجَادلَةِ","type":"مدنية","c":22},{"n":59,"name":"سُورَةُ الحَشۡرِ","type":"مدنية","c":24},{"n":60,"name":"سُورَةُ المُمۡتَحنَةِ","type":"مدنية","c":13},{"n":61,"name":"سُورَةُ الصَّفِّ","type":"مدنية","c":14},{"n":62,"name":"سُورَةُ الجُمُعَةِ","type":"مدنية","c":11},{"n":63,"name":"سُورَةُ المُنَافِقُونَ","type":"مدنية","c":11},{"n":64,"name":"سُورَةُ التَّغَابُنِ","type":"مدنية","c":18},{"n":65,"name":"سُورَةُ الطَّلَاقِ","type":"مدنية","c":12},{"n":66,"name":"سُورَةُ التَّحۡرِيمِ","type":"مدنية","c":12},{"n":67,"name":"سُورَةُ المُلۡكِ","type":"مكية","c":30},{"n":68,"name":"سُورَةُ القَلَمِ","type":"مكية","c":52},{"n":69,"name":"سُورَةُ الحَاقَّةِ","type":"مكية","c":52},{"n":70,"name":"سُورَةُ المَعَارِجِ","type":"مكية","c":44},{"n":71,"name":"سُورَةُ نُوحٍ","type":"مكية","c":28},{"n":72,"name":"سُورَةُ الجِنِّ","type":"مكية","c":28},{"n":73,"name":"سُورَةُ المُزَّمِّلِ","type":"مكية","c":20},{"n":74,"name":"سُورَةُ المُدَّثِّرِ","type":"مكية","c":56},{"n":75,"name":"سُورَةُ القِيَامَةِ","type":"مكية","c":40},{"n":76,"name":"سُورَةُ الإِنسَانِ","type":"مدنية","c":31},{"n":77,"name":"سُورَةُ المُرۡسَلَاتِ","type":"مكية","c":50},{"n":78,"name":"سُورَةُ النَّبَإِ","type":"مكية","c":40},{"n":79,"name":"سُورَةُ النَّازِعَاتِ","type":"مكية","c":46},{"n":80,"name":"سُورَةُ عَبَسَ","type":"مكية","c":42},{"n":81,"name":"سُورَةُ التَّكۡوِيرِ","type":"مكية","c":29},{"n":82,"name":"سُورَةُ الانفِطَارِ","type":"مكية","c":19},{"n":83,"name":"سُورَةُ المُطَفِّفِينَ","type":"مكية","c":36},{"n":84,"name":"سُورَةُ الانشِقَاقِ","type":"مكية","c":25},{"n":85,"name":"سُورَةُ البُرُوجِ","type":"مكية","c":22},{"n":86,"name":"سُورَةُ الطَّارِقِ","type":"مكية","c":17},{"n":87,"name":"سُورَةُ الأَعۡلَىٰ","type":"مكية","c":19},{"n":88,"name":"سُورَةُ الغَاشِيَةِ","type":"مكية","c":26},{"n":89,"name":"سُورَةُ الفَجۡرِ","type":"مكية","c":30},{"n":90,"name":"سُورَةُ البَلَدِ","type":"مكية","c":20},{"n":91,"name":"سُورَةُ الشَّمۡسِ","type":"مكية","c":15},{"n":92,"name":"سُورَةُ اللَّيۡلِ","type":"مكية","c":21},{"n":93,"name":"سُورَةُ الضُّحَىٰ","type":"مكية","c":11},{"n":94,"name":"سُورَةُ الشَّرۡحِ","type":"مكية","c":8},{"n":95,"name":"سُورَةُ التِّينِ","type":"مكية","c":8},{"n":96,"name":"سُورَةُ العَلَقِ","type":"مكية","c":19},{"n":97,"name":"سُورَةُ القَدۡرِ","type":"مكية","c":5},{"n":98,"name":"سُورَةُ البَيِّنَةِ","type":"مدنية","c":8},{"n":99,"name":"سُورَةُ الزَّلۡزَلَةِ","type":"مدنية","c":8},{"n":100,"name":"سُورَةُ العَادِيَاتِ","type":"مكية","c":11},{"n":101,"name":"سُورَةُ القَارِعَةِ","type":"مكية","c":11},{"n":102,"name":"سُورَةُ التَّكَاثُرِ","type":"مكية","c":8},{"n":103,"name":"سُورَةُ العَصۡرِ","type":"مكية","c":3},{"n":104,"name":"سُورَةُ الهُمَزَةِ","type":"مكية","c":9},{"n":105,"name":"سُورَةُ الفِيلِ","type":"مكية","c":5},{"n":106,"name":"سُورَةُ قُرَيۡشٍ","type":"مكية","c":4},{"n":107,"name":"سُورَةُ المَاعُونِ","type":"مكية","c":7},{"n":108,"name":"سُورَةُ الكَوۡثَرِ","type":"مكية","c":3},{"n":109,"name":"سُورَةُ الكَافِرُونَ","type":"مكية","c":6},{"n":110,"name":"سُورَةُ النَّصۡرِ","type":"مدنية","c":3},{"n":111,"name":"سُورَةُ المَسَدِ","type":"مكية","c":5},{"n":112,"name":"سُورَةُ الإِخۡلَاصِ","type":"مكية","c":4},{"n":113,"name":"سُورَةُ الفَلَقِ","type":"مكية","c":5},{"n":114,"name":"سُورَةُ النَّاسِ","type":"مكية","c":6}];
   var QPARTS=[[1,3],[4,6],[7,11],[12,19],[20,28],[29,40],[41,65],[66,114]];
+  var QJUZ=[1,1,3,4,6,7,8,9,10,11,11,12,13,13,14,14,15,15,16,16,17,17,18,18,18,19,19,20,20,21,21,21,21,22,22,22,23,23,23,24,24,25,25,25,25,26,26,26,26,26,26,27,27,27,27,27,27,28,28,28,28,28,28,28,28,28,29,29,29,29,29,29,29,29,29,29,29,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30];
   var QB=window.AndroidApp?'':'/';
   var BISM="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
   var AHOST='https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/';
   function pad(n){return (n<10?'00':n<100?'0':'')+n}
   function ard(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return ''+n}}
   var $=function(id){return document.getElementById(id)};
-  var qIndex=$('qIndex'),qRead=$('qRead'),qTitle=$('qTitle'),qMeta=$('qMeta'),qBism=$('qBism'),qText=$('qText'),qErr=$('qErr');
+  var qIndex=$('qIndex'),qRead=$('qRead'),qTitle=$('qTitle'),qMeta=$('qMeta'),qBism=$('qBism'),qText=$('qText'),qErr=$('qErr'),qFoot=$('qFoot');
   if(qIndex){
-    var cache={},cur=0;
+    var cache={},cur=0,aEl=null;
     function partOf(n){for(var i=0;i<QPARTS.length;i++)if(n>=QPARTS[i][0]&&n<=QPARTS[i][1])return i+1;return 1}
     QINDEX.forEach(function(s){
       var li=document.createElement('li');
@@ -887,7 +947,8 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
     });
     function openSurah(n){
       cur=n;
-      qIndex.hidden=true;qRead.hidden=false;qErr.hidden=true;qText.innerHTML='';qTitle.textContent='…';qMeta.textContent='';qBism.style.display='none';
+      if(aEl&&!aEl.paused){try{aEl.pause()}catch(e){}}
+      qIndex.hidden=true;qRead.hidden=false;document.body.classList.add('reading');document.body.classList.remove('barsHide');qErr.hidden=true;qText.innerHTML='';qTitle.textContent='…';qMeta.textContent='';qBism.style.display='none';
       var k=partOf(n);
       var p=cache[k]?Promise.resolve(cache[k]):fetch(QB+'q'+k+'.json').then(function(r){if(!r.ok)throw new Error('net');return r.json()}).then(function(j){cache[k]=j;return j});
       p.then(function(j){renderSurah(j,n)}).catch(function(){qErr.hidden=false;qTitle.textContent=''});
@@ -897,7 +958,9 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
       var s=null;j.surahs.forEach(function(x){if(x.n===n)s=x});
       if(!s){qErr.hidden=false;return}
       qTitle.textContent=s.name;
-      qMeta.textContent=s.type+' · '+ard(s.a.length)+' آية';
+      var jz=ard(QJUZ[n-1]||1);
+      qMeta.textContent=s.type+' · '+ard(s.a.length)+' آية · الجُزْء '+jz;
+      if(qFoot)qFoot.textContent='الجُزْء '+jz;
       if(n!==1&&n!==9){qBism.textContent=BISM;qBism.style.display=''}
       var frag=document.createDocumentFragment();
       s.a.forEach(function(t,i){
@@ -907,8 +970,35 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
       });
       qText.innerHTML='';qText.appendChild(frag);
       $('qPrev').disabled=(n<=1);$('qNext').disabled=(n>=114);
+      markLbl();audioLbl();
+      var fr=$('qFrame');if(fr&&fr.scrollIntoView){try{fr.scrollIntoView({block:'start'})}catch(e){}}
+      setTimeout(function(){document.body.classList.remove('barsHide');try{document.dispatchEvent(new Event('tw:reading'))}catch(e){}},420);
     }
-    $('qBack').onclick=function(){qRead.hidden=true;qIndex.hidden=false;window.scrollTo(0,0)};
+    function back(){if(aEl&&!aEl.paused){try{aEl.pause()}catch(e){}}qRead.hidden=true;qIndex.hidden=false;document.body.classList.remove('reading');window.scrollTo(0,0)}
+    var qbk=$('qBack');if(qbk)qbk.onclick=back;
+
+    // ---- reading bar: audio, font size, bookmark, index ----
+    var FONTS=[24,27,30,33],fK='twQFont',mK='twQMark';
+    function setFont(px){if(qText)qText.style.fontSize=px+'px';try{localStorage.setItem(fK,String(px))}catch(e){}}
+    try{var f0=+localStorage.getItem(fK);if(f0&&FONTS.indexOf(f0)>=0)setFont(f0)}catch(e){}
+    function stepFont(d){var c=parseFloat((qText&&qText.style.fontSize)||'28')||28;var i=FONTS.indexOf(c);if(i<0)i=1;i=Math.max(0,Math.min(FONTS.length-1,i+d));setFont(FONTS[i])}
+    if($('qFontMinus'))$('qFontMinus').onclick=function(){stepFont(-1)};
+    if($('qFontPlus'))$('qFontPlus').onclick=function(){stepFont(1)};
+    if($('qIndexBtn'))$('qIndexBtn').onclick=back;
+    function audioLbl(){var b=$('qAudioBtn'),l=$('qAudioLbl');if(!b)return;var on=!!(aEl&&!aEl.paused);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(l)l.textContent=on?'إِيقَاف':'الصَّوْت'}
+    if($('qAudioBtn'))$('qAudioBtn').onclick=function(){
+      if(!aEl){aEl=new Audio();aEl.preload='none';aEl.addEventListener('play',audioLbl);aEl.addEventListener('pause',audioLbl);aEl.addEventListener('ended',audioLbl);aEl.addEventListener('error',function(){audioLbl();if(window.twToast)window.twToast('تَعَذَّرَ تَشْغِيلُ التِّلَاوَة')})}
+      if(!aEl.paused){aEl.pause();return}
+      aEl.src=AHOST+pad(cur)+'.mp3';
+      var pp=aEl.play();if(pp&&pp.catch)pp.catch(function(){audioLbl()});
+      setTimeout(audioLbl,400);
+    };
+    function markLbl(){var b=$('qMarkBtn'),l=$('qMarkLbl');if(!b)return;var m=0;try{m=+localStorage.getItem(mK)||0}catch(e){}var on=!!(m&&m===cur);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(l)l.textContent=on?'مُعَلَّمَة':'الْعَلَامَة'}
+    if($('qMarkBtn'))$('qMarkBtn').onclick=function(){
+      var m=0;try{m=+localStorage.getItem(mK)||0}catch(e){}
+      try{if(m===cur){localStorage.removeItem(mK);if(window.twToast)window.twToast('أُزِيلَتِ الْعَلَامَة')}else{localStorage.setItem(mK,String(cur));if(window.twToast)window.twToast('حُفِظَتِ الْعَلَامَة')}}catch(e){}
+      markLbl();
+    };
     $('qPrev').onclick=function(){if(cur>1)openSurah(cur-1)};
     $('qNext').onclick=function(){if(cur<114)openSurah(cur+1)};
   }
@@ -1841,7 +1931,7 @@ if(false){(function(){
 <script>
 (function(){
  if(window.AndroidApp||!window.__PT)return;
- var mb=document.getElementById('menuWeb');if(!mb)return;mb.style.display='';
+ var mb=document.getElementById('menuWeb');if(mb)mb.style.display='';
  var K='islami-tawba.wnotif',MK='islami-tawba.wmute';
  var cb={p:document.getElementById('wP'),m:document.getElementById('wM'),e:document.getElementById('wE')};
  var warnEl=document.getElementById('wWarn');
@@ -2083,7 +2173,7 @@ if(false){(function(){
   if(window.__bq&&window.__bq.defer('upT:'+key,function(){show(key,html,act)},1))return;
   shownFor=key;pending=act;TM.innerHTML=html;
   T.classList.add('on');T.setAttribute('aria-hidden','false');
-  clearTimeout(hideTimer);hideTimer=setTimeout(hide,15000);
+  clearTimeout(hideTimer);hideTimer=setTimeout(hide,5000);
  }
  function getj(u){return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
  function openApk(url){try{if(A&&A.installApk){A.installApk(url);return}}catch(e){}try{if(A&&A.openUrl){A.openUrl(url);return}}catch(e){}try{window.open(url,'_blank')}catch(e){location.href=url}}
@@ -2126,7 +2216,7 @@ if(false){(function(){
   TM.innerHTML='<b>'+a.title+'</b><br>'+a.body;
   pending=function(){var sid=String(a.url||'#secLib').replace('#',''),q=document.querySelector('[data-sec="'+sid+'"]');if(q){q.click()}else if(a.url){location.hash=a.url}};
   T.classList.add('on');T.setAttribute('aria-hidden','false');
-  clearTimeout(hideTimer);hideTimer=setTimeout(hide,15000);
+  clearTimeout(hideTimer);hideTimer=setTimeout(hide,5000);
  }
  function check(){
   fetch(AJ+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
@@ -2320,7 +2410,7 @@ if(false){(function(){
     'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً',
     'اللَّهُمَّ ارْزُقْنِي مِنْ فَضْلِكَ وَاغْنِنِي بِحَلَالِكَ عَنْ حَرَامِكَ'
   ];
-  var MORE=[['secAudio','الْمُصْحَفُ صَوْتًا'],['secDuas','أَدْعِيَةٌ قُرْآنِيَّةٌ'],['secPrayer','مَوَاعِيدُ الصَّلَاةِ'],['secLib','الْمَكْتَبَةُ الْإِسْلَامِيَّةُ'],['secQibla','اتِّجَاهُ الْقِبْلَةِ'],['secWeb','التَّنْبِيهَاتُ'],['secNotifApp','التَّنْبِيهَاتُ'],['secAppWeb','إِعْدَادَاتُ الْمَوْقِعِ'],['secApp','إِعْدَادَاتُ التَّطْبِيقِ']];
+  var MORE=[['secAudio','الْمُصْحَفُ صَوْتًا'],['secDuas','أَدْعِيَةٌ قُرْآنِيَّةٌ'],['secPrayer','مَوَاعِيدُ الصَّلَاةِ'],['secLib','الْمَكْتَبَةُ الْإِسْلَامِيَّةُ'],['secQibla','اتِّجَاهُ الْقِبْلَةِ']];
   function el(id){return document.getElementById(id)}
   function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
   function word(n){if(n===1)return 'يَوْم';if(n===2)return 'يَوْمَانِ';if(n>=3&&n<=10)return 'أَيَّام';return 'يَوْمًا'}
@@ -2350,10 +2440,12 @@ if(false){(function(){
   window.twGo=function(id){
     if(!el(id))id='secHome';
     [].forEach.call(document.querySelectorAll('.sec'),function(sc){sc.hidden=sc.id!==id});
+    if(id!=='secQuran')document.body.classList.remove('reading');
     [].forEach.call(document.querySelectorAll('#twTabbar button'),function(b){b.classList.toggle('on',b.getAttribute('data-sec')===id)});
     closeMenu();
     try{window.scrollTo(0,0)}catch(e){}
   };
+  try{var tb=el('twTabbar');if(tb)document.documentElement.style.setProperty('--tabh',tb.getBoundingClientRect().height+'px')}catch(e){}
   document.addEventListener('click',function(e){
     var t=e.target;
     while(t&&t!==document.body){
@@ -2362,12 +2454,76 @@ if(false){(function(){
       t=t.parentNode;
     }
   },true);
-  // keep the top menu in sync with the tabs
+  // hamburger = utilities only (content lives in the bottom bar + More)
+  function twToast(t){
+    var d=document.createElement('div');d.className='tw-toast';d.textContent=t;
+    document.body.appendChild(d);setTimeout(function(){d.parentNode&&d.parentNode.removeChild(d)},2600);
+  }
+  window.twToast=twToast;
   var mp=el('menuPop');
-  if(mp)[].forEach.call(mp.querySelectorAll('button'),function(x){x.onclick=function(){
+  if(mp)[].forEach.call(mp.querySelectorAll('button[data-sec]'),function(x){x.onclick=function(){
     [].forEach.call(mp.querySelectorAll('button'),function(y){y.classList.toggle('cur',y===x)});
     window.twGo(x.getAttribute('data-sec'));
   }});
+  var shb=el('twShareBtn');
+  if(shb)shb.onclick=function(){
+    var U='https://islami-tawba.github.io/download';
+    closeMenu();
+    try{if(navigator.share&&!window.AndroidApp){navigator.share({title:'تحميل تطبيق إسلامي توبة',url:U}).catch(function(){});return}}catch(e){}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(U).then(function(){twToast('تم نسخ رابط التطبيق')},function(){twToast(U)});
+        return;
+      }
+    }catch(e){}
+    twToast(U);
+  };
+  var abb=el('twAboutBtn');
+  if(abb)abb.onclick=function(){
+    closeMenu();
+    window.twGo(el('secApp')?'secApp':'secAppWeb');
+    setTimeout(function(){
+      var p=el('aiPanel'),b=el('aiBtn');
+      if(b&&p&&p.hidden){try{b.click()}catch(e){}}
+      var t=el('appInfo')||el('twInfo');
+      if(t&&t.scrollIntoView){try{t.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){try{t.scrollIntoView()}catch(x){}}}
+    },80);
+  };
+})();
+</script>
+
+<script>
+/* content 41: swipe left / right / up dismisses the update + announcement banners */
+(function(){
+ ['upT','annT'].forEach(function(id){
+  var T=document.getElementById(id);if(!T)return;
+  var x0=0,y0=0,on=false;
+  function st(e){var t=e.touches&&e.touches[0]?e.touches[0]:e;x0=t.clientX;y0=t.clientY;on=true}
+  function mv(e){if(!on)return;var t=e.touches&&e.touches[0]?e.touches[0]:e;var dx=t.clientX-x0,dy=t.clientY-y0;
+   if(Math.abs(dx)>38||dy<-38){on=false;if(T.__hide)T.__hide()}}
+  function en(){on=false}
+  T.addEventListener('touchstart',st,{passive:true});
+  T.addEventListener('touchmove',mv,{passive:true});
+  T.addEventListener('touchend',en,{passive:true});
+  T.addEventListener('touchcancel',en,{passive:true});
+ });
+})();
+</script>
+
+<script>
+/* content 41: while reading, bars slide away on scroll down and come back on scroll up */
+(function(){
+ var lastY=window.scrollY||0,acc=0,TH=14;
+ function isReading(){return document.body.classList.contains('reading')}
+ function show(){if(document.body.classList.contains('barsHide'))document.body.classList.remove('barsHide')}
+ window.addEventListener('scroll',function(){
+  var y=window.scrollY||0,d=y-lastY;lastY=y;
+  if(!isReading()){show();acc=0;return}
+  if(y<50){show();acc=0;return}
+  if(d>0){acc+=d;if(acc>TH){document.body.classList.add('barsHide');acc=0}}
+  else if(d<0){acc+=d;if(acc<-TH){show();acc=0}}
+ },{passive:true});
+ document.addEventListener('tw:reading',function(){show();lastY=window.scrollY||0;acc=0});
 })();
 </script>
 </body>
