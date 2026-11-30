@@ -429,6 +429,7 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   <li>صفحة تحميل للمشاركة على الرابط islami-tawba.github.io/download، وزر «نسخ الرابط» لمشاركتها مع الأهل والأصدقاء، في الموقع والتطبيق.</li>
   <li>في التطبيق: تنبيه صغير يطلب السماح بالإشعارات لمن لم يسمح بها، ويتكرر كل 10 دقائق ما دامت الإشعارات متوقفة، والتنبيهات تظهر واحدًا بعد الآخر دون أن تتراكم.</li>
   <li>كل شرائط التنبيه في التطبيق (الإشعارات، تحديث المحتوى أو التطبيق، الإعلانات) في طابور واحد: شريط واحد فقط في كل مرة، والباقي ينتظر دوره.</li>
+  <li>عدّاد التسبيح: يقف عند الهدف المختار، ثم ينتقل تلقائيًا إلى الذكر التالي مع اهتزاز وإشارة واضحة، وعند آخر ذكر تظهر رسالة اكتمال.</li>
   </ul>
   <h2 style="margin:12px 0 8px;font-size:16px">كيف تعمل التنبيهات والأذان</h2>
   <ul style="font-size:14px;margin:0;padding-inline-start:20px;line-height:1.9">
@@ -620,7 +621,10 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
   try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.counts&&s.id)state=s;}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
   function $(i){return document.getElementById(i)}
-  var confirming=false;
+  var confirming=false,adv=null,note='';
+  function cancelAdv(){if(adv){clearTimeout(adv);adv=null}note=''}
+  function nextOf(d){var i=0;for(;i<adhkar.length;i++)if(adhkar[i].id===d.id)break;for(var j=i+1;j<adhkar.length;j++){if((state.counts[adhkar[j].id]||0)<adhkar[j].g)return adhkar[j]}return null}
+  function buzz(p){if(navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
   // ring ornament
   var ring='<circle cx="50" cy="50" r="49" fill="none" stroke="#d4af37" stroke-width=".8"/><circle cx="50" cy="50" r="38" fill="none" stroke="#d4af37" stroke-width=".5" stroke-opacity=".8"/>';
   for(var a=0;a<360;a+=15){
@@ -637,11 +641,11 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
     $('of').textContent=t>0?'مِنْ '+t:'بِلَا حَدٍّ';
     $('circle').className='circle'+(done?' done':'');
     $('circle').setAttribute('aria-label','عُدَّ '+d.t);
-    $('doneMsg').textContent=done?'اكْتَمَلَ الْهَدَفُ، تَقَبَّلَ اللَّهُ مِنْكَ':'';
+    $('doneMsg').textContent=note||(done?'اكْتَمَلَ الْهَدَفُ، تَقَبَّلَ اللَّهُ مِنْكَ':'');
     $('reset').textContent=confirming?'اضْغَطْ ثَانِيَةً لِلتَّأْكِيدِ':'ابْدَأْ مِنَ الصِّفْرِ';
     $('total').textContent=total;
     var tg=$('targets');while(tg.children.length>1)tg.removeChild(tg.lastChild);
-    targets.forEach(function(v){var b=document.createElement('button');b.type='button';b.className='btn'+(t===v?' sel':'');b.textContent=v===0?'بِلَا حَدٍّ':v;b.onclick=function(){state.target=v;save();render()};tg.appendChild(b)});
+    targets.forEach(function(v){var b=document.createElement('button');b.type='button';b.className='btn'+(t===v?' sel':'');b.textContent=v===0?'بِلَا حَدٍّ':v;b.onclick=function(){cancelAdv();state.target=v;save();render()};tg.appendChild(b)});
     var ul=$('list');ul.innerHTML='';
     adhkar.forEach(function(x,i){
       var li=document.createElement('li'),b=document.createElement('button');
@@ -650,13 +654,26 @@ fetch('lib.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}
       b.querySelector('b').textContent=x.t;
       b.querySelector('small').textContent='الْهَدَفُ الْمُعْتَادُ '+x.g;
       var n=state.counts[x.id]||0;b.querySelector('.c').textContent=n?n:'';
-      b.onclick=function(){state.id=x.id;state.target=x.g;confirming=false;save();render()};
+      b.onclick=function(){cancelAdv();state.id=x.id;state.target=x.g;confirming=false;save();render()};
       li.appendChild(b);ul.appendChild(li);
     });
   }
-  $('circle').onclick=function(){var d=cur();state.counts[d.id]=(state.counts[d.id]||0)+1;confirming=false;save();render();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}};
-  $('undo').onclick=function(){var d=cur();if((state.counts[d.id]||0)>0){state.counts[d.id]--;save();render()}};
-  $('reset').onclick=function(){var d=cur();if(!confirming){confirming=true;render();return}state.counts[d.id]=0;confirming=false;save();render()};
+  $('circle').onclick=function(){
+    if(adv)return;
+    var d=cur(),c=state.counts[d.id]||0,t=state.target;
+    if(t>0&&c>=t){buzz(10);return}
+    state.counts[d.id]=c+1;confirming=false;save();render();buzz(15);
+    if(t>0&&c+1>=t){
+      buzz([40,70,40]);
+      var nx=nextOf(d);
+      if(nx){
+        note='اكْتَمَلَ الْهَدَفُ، تَقَبَّلَ اللَّهُ مِنْكَ. نَنْتَقِلُ إِلَى: '+nx.t;render();
+        adv=setTimeout(function(){adv=null;state.id=nx.id;state.target=nx.g;confirming=false;note='انْتَقَلْنَا إِلَى الذِّكْرِ التَّالِي';save();render();buzz(25);setTimeout(function(){if(note==='انْتَقَلْنَا إِلَى الذِّكْرِ التَّالِي'){note='';render()}},2200)},1400);
+      }else{note='اكْتَمَلَتْ كُلُّ الْأَذْكَارِ، تَقَبَّلَ اللَّهُ مِنْكَ';render()}
+    }
+  };
+  $('undo').onclick=function(){cancelAdv();var d=cur();if((state.counts[d.id]||0)>0){state.counts[d.id]--;save()}render()};
+  $('reset').onclick=function(){cancelAdv();var d=cur();if(!confirming){confirming=true;render();return}state.counts[d.id]=0;confirming=false;save();render()};
   render();
 
   /* الوضع الليلي والنهاري */
