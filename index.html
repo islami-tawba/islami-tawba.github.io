@@ -274,6 +274,34 @@ body.light #annT{background:#fffdf4;border-color:var(--g3,#b99a4b);color:#3a2f16
 body.light #upT{background:#fffdf4;border-color:var(--g3,#b99a4b);color:#3a2f16;box-shadow:0 10px 26px rgba(120,95,30,.22)}
 #pushBtn{display:none;margin-top:10px}
 #pushMsg{font-size:13px;margin:8px 0 0;opacity:.9}
+
+/* ===== content 40: bottom tab bar + home (streak) ===== */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.tw-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10060;display:flex;justify-content:space-around;align-items:flex-end;gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:#0d0b06f7;border-top:1px solid #5b4b24;box-shadow:0 -6px 20px rgba(0,0,0,.45)}
+.tw-tabbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:5px 2px 4px;color:#a8894a;font:inherit;font-size:11.5px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tw-tabbar button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tw-tabbar button.on{color:var(--g)}
+.tw-tabbar button.mid{flex:0 0 76px;margin-top:-22px}
+.tw-tabbar button.mid .midc{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 34%,#f6ecc8,#d4af37 62%,#a98b3c);color:#0a0907;border:2px solid #0a0907;box-shadow:0 5px 16px rgba(212,175,55,.45)}
+.tw-tabbar button.mid .midc svg{width:27px;height:27px;stroke-width:1.9}
+.tw-tabbar button.mid.on .midc{box-shadow:0 0 0 3px rgba(212,175,55,.3),0 6px 18px rgba(212,175,55,.55)}
+body.light .tw-tabbar{background:#fdf8e7f7;border-top-color:#c0a968;box-shadow:0 -6px 18px rgba(120,95,25,.15)}
+body.light .tw-tabbar button{color:#8a7333}
+body.light .tw-tabbar button.on{color:#6f5410}
+.tw-streak{display:flex;align-items:center;gap:14px;border:1px solid #5b4b24;border-radius:12px;background:#14110a;padding:12px 14px;margin:0 0 14px}
+.tw-streak .n{flex:none;min-width:46px;text-align:center;font-size:30px;font-weight:700;color:var(--g);line-height:1;font-family:Georgia,serif}
+.tw-streak .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tw-streak .t{font-size:13px;color:#b99a4b;line-height:1.5}
+.tw-streak .d{font-size:15px;color:var(--g2);line-height:1.7}
+body.light .tw-streak{background:#fdf8e7;border-color:#c0a968}
+body.light .tw-streak .t{color:#8a7333}
+.tw-start{display:block;width:100%;min-height:58px;margin:14px 0 12px;border:1px solid var(--g);border-radius:12px;background:#14110a;color:var(--g);font:inherit;font-size:20px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tw-start:active{background:#221a08}
+body.light .tw-start{background:#fdf8e7}
+.tw-quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.tw-quick button{min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #3a2f14;border-radius:12px;background:#14110a;color:var(--g2);font:inherit;font-size:15px;line-height:1.4;padding:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tw-quick button svg{width:24px;height:24px;fill:none;stroke:var(--g);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.light .tw-quick button{background:#fdf8e7;border-color:#c0a968}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="7-apple-touch-icon.png">
@@ -321,8 +349,22 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="divider"><path d="M0 10H120M180 10H300" stroke="#d4af37" stroke-width=".8"/><g fill="none" stroke="#d4af37" stroke-width="1"><rect x="141" y="1" width="18" height="18" transform="rotate(45 150 10)"/><rect x="144" y="4" width="12" height="12"/></g><circle cx="126" cy="10" r="2" fill="#d4af37"/><circle cx="174" cy="10" r="2" fill="#d4af37"/></g></defs></svg>
 
-  <div class="sec" id="secTasbih">
+  <div class="sec" id="secHome">
+  <div class="tw-streak" id="twStreak"><span class="n" id="twStreakN">1</span><span class="tx"><span class="t" id="twStreakT">سِلْسِلَةُ الزِّيَارَةِ</span><span class="d" id="twStreakD">…</span></span></div>
   <div class="home-next" id="homeNext"><span>الْمُتَبَقِّي عَلَى</span><b id="hnName">…</b><span class="hc" id="hnCount">--:--:--</span></div>
+  <button type="button" class="tw-start" data-sec="secTasbih">ابْدَأِ التَّسْبِيح</button>
+  <div class="tw-quick">
+    <button type="button" data-sec="secAdhkar"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8.4 4.3 6 4.3v14c2.4 0 4.5.7 6 2.2 1.5-1.5 3.6-2.2 6-2.2v-14c-2.4 0-4.5.7-6 2.2z"/><path d="M12 6.5v14"/></svg>أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ</button>
+    <button type="button" data-sec="secQuran"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>الْمُصْحَفُ الشَّرِيفُ</button>
+    <button type="button" data-sec="secQibla"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 10 10l-1.5 5.5L14 14z"/></svg>اتِّجَاهُ الْقِبْلَةِ</button>
+    <button type="button" data-sec="secLib"><svg viewBox="0 0 24 24"><path d="M4 4h4.6v16H4zM10.2 4h4.6v16h-4.6z"/><path d="M16.4 5.4l3 .8-3.1 12.6-3-.8z"/></svg>الْمَكْتَبَةُ الْإِسْلَامِيَّةُ</button>
+  </div>
+  </div>
+  <div class="sec" id="secMore" hidden>
+  <h2>المَزِيد</h2>
+  <div class="list" id="twMoreList"></div>
+  </div>
+  <div class="sec" id="secTasbih" hidden>
   <h2>الْعَدَّادُ</h2>
   <div class="zikr" id="zikr" aria-live="polite"></div>
   <button type="button" class="circle" id="circle">
@@ -396,11 +438,12 @@ body.light .qframe{box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4.5px rgba(1
   </div>
   <div style="border:1px solid var(--g2,#c9a227);border-radius:14px;padding:14px;margin-top:14px">
   <span style="font-size:18px;font-weight:700">معلومات الموقع</span>
-  <p style="font-size:14px;margin:10px 0">نسخة التطبيق: <b>1.6.4</b> · نسخة المحتوى: <b>39</b></p>
+  <p style="font-size:14px;margin:10px 0">نسخة التطبيق: <b>1.6.4</b> · نسخة المحتوى: <b>40</b></p>
   <p style="font-size:14px;margin:0 0 10px;line-height:1.9">الإصدار 1.6.4 متاح الآن (إصلاح عرض الإعلان: إعادة المحاولة تلقائيًا)، ويضم كل ما في 1.6.3 والذي فيه، ويضم كل ما في 1.6.2: تحديث محتوى أسرع يكمل في الخلفية ويستأنف عند الفشل، وساعة بنظام ١٢ ساعة، ومكتبة مرقّمة فيها صحيح مسلم وسنن أبي داود، وشريط تنبيه يختفي بعد 15 ثانية أو بسحبه، والمكتبة الإسلامية (كتب الحديث الستة وأولها صحيح البخاري)، وشريط إعلانات بآخر المستجدات، وشعار التطبيق في الإشعارات بدل الجرس، وطلب إذن الإشعارات عند أول فتح.</p>
   <p style="font-size:13px;margin:0 0 10px;line-height:1.9;opacity:.9">الإصدار 1.6.2: يعمل بدون إنترنت، وفيه المكتبة الإسلامية (كتب الحديث الستة وأولها صحيح البخاري)، وشريط إعلانات بآخر المستجدات، وإشعارات بشعار التطبيق بدل الجرس مع طلب الإذن عند أول فتح، وشريط تنبيه أعلى الشاشة يظهر عند توفّر تحديث للمحتوى أو للتطبيق ويبقى 15 ثانية ثم يختفي والضغط عليه يبدأ التحديث فورًا مع فحص دوري كل 5 دقائق أثناء الاستخدام وعند العودة إلى الصفحة، وصفحة المصحف داخل إطار مزخرف (اسم السورة في شريط مزخرف، والآيات متصلة داخل إطار بزوايا مزخرفة، وعلامات نهاية الآيات مزخرفة)، وقسم «معلومات التطبيق» يعرض نسخة التطبيق والمحتوى وطريقة عمل التنبيهات، والأذان بثلاثة أصوات مع تخصيص الوضع والمؤذن لكل صلاة، وتنبيهات الصلاة والأذكار وزر تحديث المحتوى وتكبير الشاشة بإصبعين. التحديث يُثبَّت فوق النسخة القديمة. عند التثبيت سيظهر تحذير من أندرويد لأن التطبيق من خارج متجر Google Play. اسمح بالتثبيت من هذا المصدر لإكماله.</p>
   <h2 style="margin:12px 0 8px;font-size:16px">ما الجديد في الإصدار 1.6.4 (إصلاح الإعلان، ويضم كل ما في 1.6.3)</h2>
     <ul style="font-size:14px;margin:0 0 4px;padding-inline-start:20px;line-height:1.9">
+      <li>شريط تنقّل سفلي بخمسة أقسام (الرئيسية، الأذكار، التسبيح، القرآن، المزيد)، وصفحة رئيسية جديدة تعرض سلسلة زيارتك اليومية مع دعاء اليوم.</li>
     <li>دعم إعلان صغير (Google AdMob) في شاشتي المكتبة والتسبيح فقط، وليس أثناء قراءة القرآن، ويمكن إيقافه عن بُعد، وصفحة سياسة الخصوصية.</li>
     <li>تحديث المحتوى أسرع وأوثق: يستكمل من حيث توقف، ويعيد المحاولة تلقائيًا، ويعمل في الخلفية: اضغط «تحديث» ثم اخرج من التطبيق وارجع لتجده جاهزًا، ولا يدّعي انقطاع الإنترنت إلا إذا انقطع فعلًا، مع عرض تقدّم التحميل.</li>
   <li>المكتبة مرقّمة (١ صحيح البخاري، ٢ صحيح مسلم، ٣ سنن أبي داود): البخاري يعمل بلا إنترنت، ومسلم وأبو داود يُقرآن من الإنترنت.</li>
@@ -1920,6 +1963,78 @@ if('serviceWorker' in navigator){(function(){
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(U).then(function(){say('تم نسخ الرابط')},fallback);return}}catch(e){}
   fallback();
  });
+})();
+</script>
+<nav class="tw-tabbar" id="twTabbar" aria-label="التَّنَقُّلُ بَيْنَ الْأَقْسَامِ">
+<button type="button" class="on" data-sec="secHome"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg><span>الرَّئِيسِيَّة</span></button>
+<button type="button" data-sec="secAdhkar"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8.4 4.3 6 4.3v14c2.4 0 4.5.7 6 2.2 1.5-1.5 3.6-2.2 6-2.2v-14c-2.4 0-4.5.7-6 2.2z"/><path d="M12 6.5v14"/></svg><span>الأَذْكَار</span></button>
+<button type="button" class="mid" data-sec="secTasbih"><span class="midc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v3M12 17.8v3M3.2 12h3M17.8 12h3M5.8 5.8l2.1 2.1M16.1 16.1l2.1 2.1M18.2 5.8l-2.1 2.1M7.9 16.1l-2.1 2.1"/></svg></span><span>التَّسْبِيح</span></button>
+<button type="button" data-sec="secQuran"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg><span>القُرْآن</span></button>
+<button type="button" data-sec="secMore"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>المَزِيد</span></button>
+</nav>
+<script>
+/* ===== content 40: bottom tabs + home streak ===== */
+(function(){
+  var DUAS=[
+    'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+    'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',
+    'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ',
+    'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى',
+    'رَبِّ زِدْنِي عِلْمًا',
+    'اللَّهُمَّ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',
+    'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',
+    'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',
+    'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً',
+    'اللَّهُمَّ ارْزُقْنِي مِنْ فَضْلِكَ وَاغْنِنِي بِحَلَالِكَ عَنْ حَرَامِكَ'
+  ];
+  var MORE=[['secAudio','الْمُصْحَفُ صَوْتًا'],['secDuas','أَدْعِيَةٌ قُرْآنِيَّةٌ'],['secPrayer','مَوَاعِيدُ الصَّلَاةِ'],['secLib','الْمَكْتَبَةُ الْإِسْلَامِيَّةُ'],['secQibla','اتِّجَاهُ الْقِبْلَةِ'],['secWeb','التَّنْبِيهَاتُ'],['secNotifApp','التَّنْبِيهَاتُ'],['secAppWeb','إِعْدَادَاتُ الْمَوْقِعِ'],['secApp','إِعْدَادَاتُ التَّطْبِيقِ']];
+  function el(id){return document.getElementById(id)}
+  function key(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function word(n){if(n===1)return 'يَوْم';if(n===2)return 'يَوْمَانِ';if(n>=3&&n<=10)return 'أَيَّام';return 'يَوْمًا'}
+  try{
+    var K='twStreak1',st={},raw=localStorage.getItem(K);
+    if(raw){try{st=JSON.parse(raw)||{}}catch(e){st={}}}
+    var t=new Date(),tk=key(t),y=new Date(t.getTime()-86400000),yk=key(y);
+    if(st.d!==tk){st.n=(st.d===yk)?(+st.n||0)+1:1;st.d=tk;localStorage.setItem(K,JSON.stringify(st))}
+    var n=+st.n||1;
+    if(el('twStreakN'))el('twStreakN').textContent=n;
+    if(el('twStreakT'))el('twStreakT').textContent='سِلْسِلَةُ الزِّيَارَةِ · '+word(n);
+    var doy=Math.floor((t-new Date(t.getFullYear(),0,0))/86400000);
+    if(el('twStreakD'))el('twStreakD').textContent=DUAS[doy%DUAS.length];
+  }catch(e){}
+  // more list
+  var ml=el('twMoreList');
+  if(ml){
+    MORE.forEach(function(p){
+      if(!el(p[0]))return;
+      var b=document.createElement('button');
+      b.type='button';b.className='item';b.setAttribute('data-sec',p[0]);
+      b.innerHTML='<span class="lbl" style="font-size:17px">'+p[1]+'</span>';
+      ml.appendChild(b);
+    });
+  }
+  function closeMenu(){var mp=el('menuPop'),mb=el('menuBtn');if(mp)mp.classList.remove('open');if(mb)mb.setAttribute('aria-expanded','false')}
+  window.twGo=function(id){
+    if(!el(id))id='secHome';
+    [].forEach.call(document.querySelectorAll('.sec'),function(sc){sc.hidden=sc.id!==id});
+    [].forEach.call(document.querySelectorAll('#twTabbar button'),function(b){b.classList.toggle('on',b.getAttribute('data-sec')===id)});
+    closeMenu();
+    try{window.scrollTo(0,0)}catch(e){}
+  };
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document.body){
+      var s=t.getAttribute&&t.getAttribute('data-sec');
+      if(s&&t.tagName==='BUTTON'&&!t.closest('#menuPop')){e.preventDefault();window.twGo(s);return}
+      t=t.parentNode;
+    }
+  },true);
+  // keep the top menu in sync with the tabs
+  var mp=el('menuPop');
+  if(mp)[].forEach.call(mp.querySelectorAll('button'),function(x){x.onclick=function(){
+    [].forEach.call(mp.querySelectorAll('button'),function(y){y.classList.toggle('cur',y===x)});
+    window.twGo(x.getAttribute('data-sec'));
+  }});
 })();
 </script>
 </body>
