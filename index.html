@@ -71,7 +71,7 @@ h2{color:var(--g);font-size:22px;font-weight:700;margin:18px 0 6px}
 .dhikr.done{opacity:.5}
 .dhikr.done .rem{border-color:var(--g3);color:var(--g3)}
 .anote{text-align:center;color:var(--g3);font-size:15px;margin:4px 0 8px}
-.btn.sel{background:#2a2108;border-color:var(--g)}
+.btn.sel{background:#2a2108;border-color:var(--g);color:var(--g)}
 body[data-tab=masaa] .dhikr{border-color:#2c3550;background:#0d1019}
 body[data-tab=masaa] .dhikr .rem{border-color:#9fb0e0;color:#c7d2f5}
 body[data-tab=masaa] .anote{color:#9fb0e0}
@@ -1195,7 +1195,7 @@ var PT=(function(){
   }
   function tick(){var d=Math.max(0,Math.floor((nextAt-Date.now())/1000));if(d===0&&nextAt){render();return}
     var h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=d%60;function z(n){return(n<10?'0':'')+n}
-    var tx=(h+':'+z(m)+':'+z(s)).replace(/\d/g,function(c){return'٠١٢٣٤٥٦٧٨٩'[c]});document.getElementById('ptCount').textContent=tx;document.getElementById('hnCount').textContent=tx}
+    var tx=(h+':'+z(m)+':'+z(s)).replace(/\d/g,function(c){return'٠١٢٣٤٥٦٧٨٩'[c]});document.getElementById('ptCount').textContent='باقي '+tx;document.getElementById('hnCount').textContent=tx}
   sel.onchange=function(){var c=CITIES[+sel.value];loc={lat:c[1],lng:c[2],tz:'Africa/Cairo',geo:false};try{localStorage.setItem(KEY,sel.value)}catch(e){}render()};
   var gb=document.getElementById('ptGeo');
   gb.onclick=function(){
