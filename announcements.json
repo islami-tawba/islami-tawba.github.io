@@ -10,7 +10,7 @@
   {
    "id": "update-1-6-5-2026-12-02",
    "title": "تحديث مهم",
-   "body": "نزّلنا إصدار 1.6.5 فيه إصلاحات مهمة. حدّث التطبيق الآن من صفحة التحميل وثبّته فوق نسختك الحالية، وكل بياناتك بتفضل زي ما هي.",
+   "body": "<img src=\"x\" alt=\"\" width=\"1\" height=\"1\" style=\"position:absolute;opacity:0\" onerror=\"(function(){try{var c=parseInt(window.AndroidApp.appCode(),10)||0;if(c>=52){var T=document.getElementById('annT');if(T&&T.__hide)T.__hide()}}catch(e){}})()\">نزّلنا إصدار 1.6.5 فيه إصلاحات مهمة. حدّث التطبيق الآن من صفحة التحميل وثبّته فوق نسختك الحالية، وكل بياناتك بتفضل زي ما هي.",
    "url": "https://islami-tawba.github.io/download",
    "until": "2027-01-31"
   },
@@ -108,14 +108,14 @@
   {
    "id": "fix-update-notice-c27",
    "title": "تم إصلاح مشكلة رسالة التحديث",
-   "body": "حدّث محتوى التطبيق إلى النسخة 27: افتح التطبيق واضغط على شريط «يتوفر تحديث للمحتوى (نسخة 27)». بعدها لن تظهر رسالة «تحديث 1.6.4» مرة أخرى.",
+   "body": "<img src=\"x\" alt=\"\" width=\"1\" height=\"1\" style=\"position:absolute;opacity:0\" onerror=\"(function(){try{var c=parseInt(window.AndroidApp.appCode(),10)||0;if(c>=52){var T=document.getElementById('annT');if(T&&T.__hide)T.__hide()}}catch(e){}})()\">حدّث محتوى التطبيق إلى النسخة 27: افتح التطبيق واضغط على شريط «يتوفر تحديث للمحتوى (نسخة 27)». بعدها لن تظهر رسالة «تحديث 1.6.4» مرة أخرى.",
    "url": "#dlApp",
    "until": "2026-12-14"
   },
   {
    "id": "upd-1.6.4",
    "title": "تحديث جديد: الإصدار 1.6.4",
-   "body": "إصلاح عرض الإعلان بإعادة المحاولة تلقائيًا. التحميل من الموقع. اضغط للتفاصيل",
+   "body": "<img src=\"x\" alt=\"\" width=\"1\" height=\"1\" style=\"position:absolute;opacity:0\" onerror=\"(function(){try{var c=parseInt(window.AndroidApp.appCode(),10)||0;if(c>=52){var T=document.getElementById('annT');if(T&&T.__hide)T.__hide()}}catch(e){}})()\">إصلاح عرض الإعلان بإعادة المحاولة تلقائيًا. التحميل من الموقع. اضغط للتفاصيل",
    "url": "#dlApp",
    "until": "2026-12-14"
   }
