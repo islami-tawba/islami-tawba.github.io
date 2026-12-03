@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" width="300" height="190" direction="rtl">
+  <rect width="300" height="190" rx="12" fill="#0a0907"/>
+  <rect x="1" y="1" width="298" height="188" rx="11" fill="none" stroke="#d4af37" stroke-opacity=".55" stroke-width="1.5"/>
+  <text x="150" y="28" text-anchor="middle" font-family="'Noto Naskh Arabic','Noto Sans Arabic','Traditional Arabic',serif" font-size="15" fill="#d4af37">كل اللي تحتاجه في تطبيق واحد</text>
+  <g font-family="'Noto Naskh Arabic','Noto Sans Arabic','Traditional Arabic',serif" font-size="12" fill="#f1e3b5" text-anchor="middle">
+    <!-- chip 1: adhkar (sun/moon) -->
+    <g>
+      <rect x="158" y="42" width="128" height="58" rx="10" fill="#14110a" stroke="#d4af37" stroke-opacity=".4"/>
+      <circle cx="222" cy="60" r="9" fill="none" stroke="#d4af37" stroke-width="1.6"/>
+      <path d="M226 54a8 8 0 1 0 0 12 6.5 6.5 0 0 1 0-12z" fill="#d4af37"/>
+      <text x="222" y="90">أذكار الصباح والمساء</text>
+    </g>
+    <!-- chip 2: quran (book) -->
+    <g>
+      <rect x="14" y="42" width="128" height="58" rx="10" fill="#14110a" stroke="#d4af37" stroke-opacity=".4"/>
+      <g fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M78 51c-5-3-11-4-17-4v22c6 0 12 1 17 4 5-3 11-4 17-4V47c-6 0-12 1-17 4z"/>
+        <path d="M78 51v22"/>
+      </g>
+      <text x="78" y="90">المصحف مكتوباً ومسموعاً</text>
+    </g>
+    <!-- chip 3: night mode (crescent) -->
+    <g>
+      <rect x="158" y="110" width="128" height="58" rx="10" fill="#14110a" stroke="#d4af37" stroke-opacity=".4"/>
+      <path d="M229 122a13 13 0 1 0 8 22 11 11 0 1 1-8-22z" fill="#d4af37"/>
+      <text x="216" y="158">وضع ليلي مريح</text>
+    </g>
+    <!-- chip 4: offline (no-wifi) -->
+    <g>
+      <rect x="14" y="110" width="128" height="58" rx="10" fill="#14110a" stroke="#d4af37" stroke-opacity=".4"/>
+      <g fill="none" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round">
+        <path d="M64 128a22 22 0 0 1 28 0"/>
+        <path d="M69 135a13 13 0 0 1 18 0"/>
+        <circle cx="78" cy="142" r="1.8" fill="#d4af37" stroke="none"/>
+        <path d="M66 120l26 26" stroke="#f1e3b5"/>
+      </g>
+      <text x="78" y="158">يعمل بدون إنترنت</text>
+    </g>
+  </g>
+</svg>
