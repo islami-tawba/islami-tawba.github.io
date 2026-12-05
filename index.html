@@ -404,6 +404,56 @@ body.barsHide .qbar{transform:translateY(calc(var(--tabh,68px) + 100% + 30px + e
 body.light .ay.on{color:#7a5f18}
 body.light .qe.on{color:#fffdf4;box-shadow:0 0 0 3px rgba(185,154,75,.25)}
 </style>
+<style id="web1">
+/* ===== web layout v1: same gold identity as the app, lighter web-specific layout ===== */
+#secHome{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+#secHome[hidden]{display:none}
+#secHome>.tw-start{order:1;width:100%;margin:6px 0 2px;border-radius:22px 6px 22px 6px;border-width:1.5px;background:linear-gradient(180deg,rgba(212,175,55,.16),rgba(212,175,55,.04));font-weight:700}
+#secHome>.tw-quick{order:2;width:100%;display:flex;flex-direction:column;gap:10px;margin:2px 0}
+#secHome>.tw-streak{order:3;width:calc(50% - 5px);margin:0;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border-radius:6px 18px 6px 18px}
+#secHome>.home-next{order:4;width:calc(50% - 5px);margin:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px 6px 18px 6px;font-size:14px}
+#secHome>.home-next .hc{font-size:19px}
+#secHome>.home-next b{font-size:16px}
+.tw-streak .n{font-size:24px;min-width:0}
+.tw-streak .d{font-size:13px;line-height:1.6}
+.tw-quick button{flex-direction:row;justify-content:flex-start;gap:14px;min-height:62px;padding:8px 12px;border-radius:20px 6px 20px 6px;border-right:4px solid var(--g);font-size:16px;text-align:start;position:relative}
+.tw-quick button svg{flex:none;box-sizing:content-box;width:22px;height:22px;padding:8px;border-radius:50%;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.5)}
+.tw-quick button::after{content:'\2039';margin-inline-start:auto;color:var(--g3);font-size:26px;line-height:1}
+.tw-quick button[data-sec=secQibla]{order:1}.tw-quick button[data-sec=secLib]{order:2}.tw-quick button[data-sec=secAdhkar]{order:3}.tw-quick button[data-sec=secQuran]{order:4}
+body.light .tw-quick button{border-right-color:var(--g)}
+body.light .tw-quick button svg{background:rgba(150,121,28,.1);border-color:rgba(150,121,28,.45)}
+.band{outline:none;border-radius:26px 6px 26px 6px;border-right:5px solid var(--g);align-items:flex-end;padding:18px 18px 8px;text-align:right}
+.band .div{display:none}
+.band .bism{font-size:17px;line-height:1.8}
+.band .title{font-size:42px;line-height:1.4}
+.clockbar{flex-direction:column;gap:0;padding:6px 14px;border-radius:16px 4px 16px 4px;border-color:var(--g3);text-align:center}
+.clockbar .ck-line{display:none}
+.clockbar .ck-dates{align-items:center;line-height:1.5}
+.salat{margin-top:84px}
+.tw-tabbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px 6px;border:1.5px solid var(--g3);border-radius:30px}
+body.light .tw-tabbar{border-color:#c0a968}
+.qbar{bottom:calc(var(--tabh,68px) + 12px + env(safe-area-inset-bottom,0px))}
+body.barsHide .tw-tabbar{transform:translateY(calc(100% + 40px + env(safe-area-inset-bottom,0px)))}
+#twAppPromo{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+</style>
+<style id="web2">
+/* subtle copper accents (icons, borders, labels), same gold text/background as the app */
+.mode-btn,.menu-btn{border-color:#c47a45!important;color:#e0a47a!important}
+.mode-btn svg,.menu-btn svg{stroke:#e0a47a}
+.tw-tabbar{border-color:#c47a45!important}
+.tw-tabbar button svg,.tw-tabbar button svg *{stroke:#c47a45!important}
+.tw-tabbar button:not(.mid) span,.tw-tabbar button:not(.mid) div{color:#e0a47a!important}
+.tw-streak{border-color:#c47a4588!important}
+.tw-streak .n,.tw-streak .t{color:#e0a47a!important}
+.tw-start{border-color:#c47a45!important}
+.home-next{border-color:#c47a4588!important}
+.tw-quick button{border-color:#c47a4566!important;border-right:4px solid #c47a45!important}
+.tw-quick button svg{stroke:#c47a45!important;border-color:#c47a4588!important;background:rgba(196,122,69,.1)!important}
+.tw-quick button::after{color:#c47a45!important}
+.band{border-right-color:#c47a45!important}
+.clockbar{border-color:#c47a4588!important}
+body.light .tw-tabbar button svg,body.light .tw-quick button svg{stroke:#9a5a2c!important}
+</style>
 </head>
 <body>
 <button type="button" class="mode-btn" id="modeBtn" aria-label="الْوَضْعُ النَّهَارِيُّ"></button>
@@ -2356,5 +2406,23 @@ if('serviceWorker' in navigator){(function(){
 })();
 </script>
 
+<style id="web3">
+#iosTip{order:0;width:100%;display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:10px 12px;border:1px dashed #c47a45;border-radius:18px 6px 18px 6px;background:rgba(196,122,69,.08);color:var(--g2);font-size:14px;line-height:1.7}
+#iosTip svg{flex:none;width:26px;height:26px;fill:none;stroke:#c47a45;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#iosTip span{flex:1}
+#iosTip button{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #c47a4588;background:none;color:#e0a47a;font:inherit;font-size:16px;line-height:1;cursor:pointer}
+</style>
+<script>
+(function(){try{
+var ua=navigator.userAgent||'';
+var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(!ios||navigator.standalone||localStorage.getItem('twIosTipClosed'))return;
+var home=document.getElementById('secHome');if(!home)return;
+var d=document.createElement('div');d.id='iosTip';
+d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية» ليفتح إسلامي توبة مثل التطبيق.</span><button type="button" aria-label="إغلاق">\u00d7</button>';
+d.querySelector('button').onclick=function(){try{localStorage.setItem('twIosTipClosed','1')}catch(e){}d.remove()};
+home.insertBefore(d,home.firstChild);
+}catch(e){}})();
+</script>
 </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     </html>
